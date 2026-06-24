@@ -69,14 +69,17 @@ phases:
           - PDR-004
           - PDR-005
   test-plan:
-    status: "not_started"
+    status: "completed"
     artifact: "test-plan.md"
     agent: "Maia"
-    started_at: null
-    ready_for_approval_at: null
-    approved_by: null
-    approved_at: null
-    critique_run: false
+    started_at: "2026-06-24"
+    ready_for_approval_at: "2026-06-24"
+    approved_by: "Vivek Lakhanpal"
+    approved_at: "2026-06-24"
+    critique_run: true
+    rubric_grade: "B"
+    rubric_score: 40
+    rubric_date: "2026-06-24"
   tasks:
     status: "not_started"
     artifact: "tasks.md"
