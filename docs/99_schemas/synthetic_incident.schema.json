@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "synthetic_incident.schema.json",
+  "title": "SyntheticIncident",
+  "description": "A generated incident for evaluation and regression testing. Extends Incident with noise controls and ground truth labels.",
+  "type": "object",
+  "required": ["incident_id", "timestamp", "source", "service", "environment", "description", "noise_level", "ground_truth"],
+  "additionalProperties": false,
+  "properties": {
+    "incident_id": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "string",
+      "enum": ["logs", "alerts", "ticket", "monitoring"]
+    },
+    "service": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "string",
+      "enum": ["prod", "staging", "dev"]
+    },
+    "region": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "signals": {
+      "type": "object",
+      "properties": {
+        "logs": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "metrics": {
+          "type": "object",
+          "properties": {
+            "error_rate":  { "type": ["number", "null"] },
+            "latency_p95": { "type": ["number", "null"] },
+            "throughput":  { "type": ["number", "null"] }
+          },
+          "additionalProperties": false
+        },
+        "traces": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "noise_level": {
+      "type": "string",
+      "enum": ["none", "low", "medium", "high"],
+      "description": "Amount of noise or ambiguity injected. none=clean signals, low=minor gaps, medium=conflicting signals, high=adversarial/misleading."
+    },
+    "ground_truth": {
+      "$ref": "ground_truth.schema.json",
+      "description": "Expected correct outputs for all agents. Used to score evaluation runs."
+    }
+  }
+}

@@ -1,0 +1,258 @@
+# =============================================================================
+# Decision Records Registry — Incident Triage System
+# =============================================================================
+#
+# THE SINGLE SOURCE OF TRUTH for all architectural (ADR), product (PDR),
+# and context/agent-behavior (CDR) decisions in this project.
+#
+# AGENT READ PROTOCOL (applies to ALL agents, every session):
+# -----------------------------------------------------------
+# 1. Read this file at the start of any spec-related work
+# 2. For every record with enforcement_level: strict  → constraints are BLOCKING
+# 3. For every record with enforcement_level: recommended → apply as best practice
+# 4. For every record with enforcement_level: none  → informational only
+# 5. Read the actual record file for records relevant to your current domain
+#
+# File locations:
+#   ADR-### → .myArchitecture/steering/decisions/adrs/ADR-###.md
+#   PDR-### → .myArchitecture/steering/decisions/pdrs/PDR-###.md
+#   CDR-### → .myArchitecture/steering/decisions/cdrs/CDR-###.md
+#
+# WHEN CREATING A NEW DECISION RECORD (ADR, PDR, or CDR):
+# -------------------------------------------------------
+# 1. Create the .md file in the correct folder (adrs/, pdrs/, or cdrs/)
+# 2. Add a new entry to the "records" section below
+# 3. Update connected_specs when the record affects specific specs
+# 4. Update the spec's inputDocuments list in "specifications" below
+#
+# DECISION FLAG PROTOCOL (any agent may use this):
+# -------------------------------------------------
+# When any agent identifies a decision point that should be documented,
+# emit this marker in the response:
+#
+#   DECISION: [type=ADR|PDR|CDR] [domain] — [one-line description]
+#   Trigger: [what surfaced this decision]
+#   Options: [option A] vs [option B]
+#   Stakeholder: [who must decide]
+#
+# When a DECISION: flag appears:
+#   - Paulo handles ADR/CDR flags (architectural or agent-behavior decisions)
+#   - Soren handles PDR flags (product or scope decisions)
+#   - User is prompted: "Create a decision record? Run /decision-record [type] [title]"
+#   - Once formalized, the flag is replaced with the record ID (e.g. ADR-003)
+#
+# =============================================================================
+
+metadata:
+  version: "2.0"
+  created: "2026-06-22"
+  lastUpdated: "2026-06-23"
+  description: "Central registry of all ADR/PDR/CDR decision records and their spec connections"
+
+# -----------------------------------------------------------------------------
+# Records
+# -----------------------------------------------------------------------------
+# Add one entry per decision record. Keep in ascending ID order per tier.
+# All agents read this section to discover active constraints.
+#
+# Decision record lifecycle: draft → ready_for_approval → approved | superseded
+records:
+
+  # --- Architecture Decision Records (ADR) -----------------------------------
+
+  - id: ADR-001
+    title: "Durable Functions Orchestration Pattern — Strict Sequential Activity Chain"
+    status: ready_for_approval
+    enforcement_level: recommended
+    date: "2026-06-23"
+    file: ".myArchitecture/steering/decisions/adrs/ADR-001.md"
+    connected_specs:
+      - incident-triage-system
+    summary: >
+      Strict sequential Durable Activity chain (one agent at a time). Direct expression
+      of FR-033 fixed sequence. Retry/fallback wiring co-located with each agent call.
+      HITL blocking wait via Durable external event pattern. Governs src/orchestrator/runtime.py.
+
+  - id: ADR-002
+    title: "Persistence Layer — Azure Table Storage with Repository Abstraction for Cosmos DB Migration"
+    status: ready_for_approval
+    enforcement_level: recommended
+    date: "2026-06-23"
+    file: ".myArchitecture/steering/decisions/adrs/ADR-002.md"
+    connected_specs:
+      - incident-triage-system
+    summary: >
+      Azure Table Storage as Phase 1 persistence (zero-cost, bundled). IncidentRepository
+      protocol/ABC in src/repository/protocol.py. Cosmos DB migration = one new class,
+      zero orchestrator/agent changes. All tables partitioned on incident_id.
+
+  - id: ADR-003
+    title: "HITL Dashboard Real-Time Updates — 3-Second Polling with SignalR Upgrade Path"
+    status: ready_for_approval
+    enforcement_level: recommended
+    date: "2026-06-23"
+    file: ".myArchitecture/steering/decisions/adrs/ADR-003.md"
+    connected_specs:
+      - incident-triage-system
+    summary: >
+      React polls GET /incidents/{id}/status every 3 seconds. No additional Azure service
+      at Phase 1. Upgrade to Azure SignalR when concurrent HITL reviews > 10 or UX testing
+      reveals latency issues. Status endpoint shape forward-compatible with SignalR message shape.
+
+  - id: ADR-004
+    title: "Agent Prompt Versioning Strategy — YAML/JSON Files in Repository"
+    status: ready_for_approval
+    enforcement_level: recommended
+    date: "2026-06-23"
+    file: ".myArchitecture/steering/decisions/adrs/ADR-004.md"
+    connected_specs:
+      - incident-triage-system
+    summary: >
+      Prompt files in src/agents/prompts/ (one YAML per agent). Versioned in git alongside
+      code. Loaded at agent startup via load_prompt() helper. PR diffs show prompt changes.
+      CI evaluation auto-triggered by prompt changes. temperature: 0.0 for determinism.
+
+  - id: ADR-005
+    title: "Evaluation Pipeline Architecture — Plain Python Script with Mock LLM Injection"
+    status: ready_for_approval
+    enforcement_level: recommended
+    date: "2026-06-23"
+    file: ".myArchitecture/steering/decisions/adrs/ADR-005.md"
+    connected_specs:
+      - incident-triage-system
+    summary: >
+      eval/run_eval.py imports agent modules directly. MockLLMClient for local (--mock flag),
+      AzureOpenAIClient for CI. InMemoryRepository for storage. JSON reports to eval/reports/.
+      Exit code 0 = gates pass. Baseline stored as eval/reports/baseline.json post-release.
+
+  - id: ADR-006
+    title: "Routing Config and Runbook Registry — YAML Config Files Bundled with Deployment"
+    status: ready_for_approval
+    enforcement_level: recommended
+    date: "2026-06-23"
+    file: ".myArchitecture/steering/decisions/adrs/ADR-006.md"
+    connected_specs:
+      - incident-triage-system
+    summary: >
+      routing-config.yaml and runbook-registry.yaml in src/config/. Loaded at orchestrator
+      startup, passed as typed Pydantic objects to agents. Agents remain stateless (NFR-011).
+      default_team and default_runbook keys validated at startup. Updates via PR + redeployment.
+
+  # --- Context Decision Records (CDR) ----------------------------------------
+
+  - id: CDR-001
+    title: "Repository Pattern for All Persistence — Enforced Interface Contract"
+    status: ready_for_approval
+    enforcement_level: strict
+    date: "2026-06-23"
+    file: ".myArchitecture/steering/decisions/cdrs/CDR-001.md"
+    connected_specs:
+      - incident-triage-system
+    summary: >
+      STRICT: All persistence goes through IncidentRepository protocol in src/repository/protocol.py.
+      No Azure storage SDK imports outside src/repository/. Gate 3 static analysis check enforces.
+      Enables InMemoryRepository for tests, guarantees Cosmos DB migration path (ADR-002).
+
+  - id: CDR-002
+    title: "Agent Function Signature Conventions, TRACE Comments, and Statelessness Enforcement"
+    status: ready_for_approval
+    enforcement_level: strict
+    date: "2026-06-23"
+    file: ".myArchitecture/steering/decisions/cdrs/CDR-002.md"
+    connected_specs:
+      - incident-triage-system
+    summary: >
+      STRICT: 6 Gate 3 BLOCK criteria for all agent modules — (1) typed run() signature,
+      (2) injected LLM client never instantiated inside agent, (3) no storage SDK imports,
+      (4) Pydantic output validation before return, (5) TRACE comments on every file + function,
+      (6) functions ≤50 lines, cyclomatic complexity ≤10.
+
+  # --- Product Decision Records (PDR) ----------------------------------------
+
+  - id: PDR-001
+    title: "Confidence Threshold Calibration — 0.5 HITL Trigger vs 0.7 Signal Quality Boundary"
+    status: ready_for_approval
+    enforcement_level: none
+    date: "2026-06-23"
+    file: ".myArchitecture/steering/decisions/pdrs/PDR-001.md"
+    connected_specs:
+      - incident-triage-system
+    summary: >
+      Two thresholds intentionally different: 0.5 triggers HITL, 0.7 is signal quality.
+      NOT aligned. Amber indicator for [0.5, 0.7) on HITL dashboard is the correct UX.
+      0.7 does not independently trigger HITL — display-only quality indicator.
+
+  - id: PDR-002
+    title: "Degraded Mode User Communication — degraded_result Outcome Visibility"
+    status: ready_for_approval
+    enforcement_level: none
+    date: "2026-06-23"
+    file: ".myArchitecture/steering/decisions/pdrs/PDR-002.md"
+    connected_specs:
+      - incident-triage-system
+    summary: >
+      triage_outcome enum: completed | pending_human_review | degraded_result | validation_failure.
+      No additional enrichment needed for Phase 1. degraded_mode_activated event is the
+      secondary signal for operators. UI indicator for degraded incidents deferred to Phase 9+.
+
+  - id: PDR-003
+    title: "Default Runbook Reference Registry — Ownership, Default Value, and Update Process"
+    status: ready_for_approval
+    enforcement_level: none
+    date: "2026-06-23"
+    file: ".myArchitecture/steering/decisions/pdrs/PDR-003.md"
+    connected_specs:
+      - incident-triage-system
+    summary: >
+      Platform Engineering owns runbook-registry.yaml. Default fallback: RB-DEFAULT-ONCALL-001
+      (immutable, startup-validated). Updates via PR reviewed by Platform Engineering.
+      Default fallback appearing in eval results is valid, not a failure.
+
+  - id: PDR-004
+    title: "Service-to-Team Mapping Governance — Storage, Authority, and Update Process"
+    status: ready_for_approval
+    enforcement_level: none
+    date: "2026-06-23"
+    file: ".myArchitecture/steering/decisions/pdrs/PDR-004.md"
+    connected_specs:
+      - incident-triage-system
+    summary: >
+      Joint ownership: Platform Engineering + Support Operations. default: on-call-team
+      is immutable. Changes require PR approved by both teams. Phase 1 covers evaluation
+      dataset services only. routing_fallback: true is valid behaviour, not a CI gate failure.
+
+  - id: PDR-005
+    title: "Evaluation Dataset Governance — Labelling Authority, Ground Truth Updates, and Regression Threshold"
+    status: ready_for_approval
+    enforcement_level: none
+    date: "2026-06-23"
+    file: ".myArchitecture/steering/decisions/pdrs/PDR-005.md"
+    connected_specs:
+      - incident-triage-system
+    summary: >
+      Engineering Leadership owns synthetic_data/. Label changes require written justification PR
+      reviewed by SRE/DevOps Lead. Retroactive gate failures require Engineering Leadership approval.
+      Baseline updated only post-approved-release (manual). Threshold 0.05 locked for Phases 1-5.
+
+# (Add new records here as they are created — never renumber existing IDs)
+
+# -----------------------------------------------------------------------------
+# Specifications
+# -----------------------------------------------------------------------------
+specifications:
+  - slug: incident-triage-system
+    title: "Incident Triage System — AI-Assisted Decision Intelligence Layer"
+    inputDocuments:
+      - ADR-001
+      - ADR-002
+      - ADR-003
+      - ADR-004
+      - ADR-005
+      - ADR-006
+      - CDR-001
+      - CDR-002
+      - PDR-001
+      - PDR-002
+      - PDR-003
+      - PDR-004
+      - PDR-005

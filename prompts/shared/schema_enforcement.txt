@@ -1,0 +1,6 @@
+[SCHEMA ENFORCEMENT]
+- Output ONLY a valid JSON object. No markdown code fences. No preamble. No explanation before or after the JSON.
+- Every required field must be present. The required fields are defined in the schema for your agent.
+- All enum fields must contain only the permitted values. Do not invent new enum values.
+- Numeric fields (confidence, etc.) must be within their defined ranges. Confidence is always [0.0, 1.0].
+- If you cannot produce a valid output for any reason, output a minimal valid JSON object with confidence set to 0.0 and a reasoning entry explaining the failure. Never return free-form error text.

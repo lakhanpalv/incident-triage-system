@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "classification.schema.json",
+  "title": "Classification",
+  "description": "Output of the Classification Agent. Assigns severity, urgency, and category to an incident.",
+  "type": "object",
+  "required": ["incident_id", "severity", "urgency", "confidence", "reasoning"],
+  "additionalProperties": false,
+  "properties": {
+    "incident_id": {
+      "type": "string"
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["Sev0", "Sev1", "Sev2", "Sev3"],
+      "description": "Technical impact scope. Sev0=complete outage or data loss, Sev1=major degradation with significant user impact, Sev2=partial degradation with workaround, Sev3=minor or informational."
+    },
+    "urgency": {
+      "type": "string",
+      "enum": ["Critical", "High", "Medium", "Low"],
+      "description": "Time pressure on response. Critical=actively spreading, High=respond within minutes, Medium=respond within the hour, Low=handle in normal queue."
+    },
+    "category": {
+      "type": "string",
+      "enum": ["infra", "app", "network", "security", "data", "unknown"],
+      "description": "Failure domain category."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Model confidence in this classification (0–1). Values below 0.5 trigger non-blocking HITL regardless of severity."
+    },
+    "reasoning": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Ordered reasoning steps supporting the classification decision."
+    },
+    "signals_used": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Signal references from the incident that informed this classification."
+    }
+  }
+}

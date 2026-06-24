@@ -1,0 +1,78 @@
+# Status tracking for specification phases
+# This file tracks progress through the spec-driven development workflow
+
+# Spec metadata
+spec_id: "{{spec_id}}"
+slug: "{{slug}}"
+title: "{{title}}"
+mode: "{{mode}}"         # greenfield | brownfield | hybrid
+active: true
+created_at: "{{createdDate}}"
+
+# Phase tracking — 5 states: not_started | in_progress | ready_for_approval | completed
+# Agents set ready_for_approval and STOP. Human runs /approve <phase> to advance.
+phases:
+  requirements:
+    status: "not_started"
+    artifact: "requirements.md"
+    agent: "Soren"
+    started_at: null
+    ready_for_approval_at: null
+    approved_by: null
+    approved_at: null
+    critique_run: false
+  design:
+    status: "not_started"
+    artifact: "design.md"
+    agent: "Paulo"
+    started_at: null
+    ready_for_approval_at: null
+    approved_by: null
+    approved_at: null
+    critique_run: false
+    sub_artifacts:
+      functional-spec:
+        status: "not_started"
+        artifact: "functional-spec.md"
+        agent: "Zoya"
+        started_at: null
+        ready_for_approval_at: null
+  test-plan:
+    status: "not_started"
+    artifact: "test-plan.md"
+    agent: "Maia"
+    started_at: null
+    ready_for_approval_at: null
+    approved_by: null
+    approved_at: null
+    critique_run: false
+  tasks:
+    status: "not_started"
+    artifact: "tasks.md"
+    agent: "Soren"
+    started_at: null
+    ready_for_approval_at: null
+    approved_by: null
+    approved_at: null
+    critique_run: false
+  implementation:
+    status: "not_started"
+    artifact: "src/"
+    agent: "Axel"
+    started_at: null
+    ready_for_approval_at: null
+    approved_by: null
+    approved_at: null
+    critique_run: false
+  validation:
+    status: "not_started"
+    artifact: "validation.md"
+    agent: "Maia"
+    started_at: null
+    ready_for_approval_at: null
+    approved_by: null
+    approved_at: null
+    critique_run: false
+
+# Recovery log (populated if phase gate was overridden)
+recovery: []

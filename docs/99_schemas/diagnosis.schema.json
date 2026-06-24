@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "diagnosis.schema.json",
+  "title": "Diagnosis",
+  "description": "Output of the Diagnosis Agent. Identifies probable root causes with ranked hypotheses.",
+  "type": "object",
+  "required": ["incident_id", "hypotheses", "most_likely_cause", "affected_layer", "confidence"],
+  "additionalProperties": false,
+  "properties": {
+    "incident_id": {
+      "type": "string"
+    },
+    "hypotheses": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Ranked list of root cause hypotheses, most likely first.",
+      "items": {
+        "type": "object",
+        "required": ["cause", "confidence", "evidence"],
+        "additionalProperties": false,
+        "properties": {
+          "cause": {
+            "type": "string",
+            "description": "Description of the probable root cause."
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "evidence": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Signal references or log excerpts supporting this hypothesis."
+          },
+          "affected_components": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Services, layers, or components implicated by this hypothesis."
+          }
+        }
+      }
+    },
+    "most_likely_cause": {
+      "type": "string",
+      "description": "Short summary of the top-ranked hypothesis. Must match hypotheses[0].cause."
+    },
+    "affected_layer": {
+      "type": "string",
+      "enum": ["infrastructure", "application", "network", "security", "data", "unknown"],
+      "description": "Primary system layer implicated by the most likely cause. Derived from the top-ranked hypothesis."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Overall confidence in the diagnosis. Equal to hypotheses[0].confidence."
+    },
+    "unknowns": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Signals or context that were missing, ambiguous, or could not be explained."
+    }
+  }
+}

@@ -1,0 +1,223 @@
+# Service-to-Team Mapping — Incident Triage System
+#
+# Used by: Routing Agent (Phase 3), synthetic data generator (Phase 2b)
+# Authority: this file is the single source of truth for team assignment.
+#
+# Structure per entry:
+#   primary_team   — team slug that owns first response
+#   escalation_team — team that takes over at L3/SEV_ESCALATION
+#   category       — incident category this service most commonly maps to
+#                    (informational — routing is by service, not category alone)
+#   description    — human-readable service description
+
+# ─── Payment Systems ─────────────────────────────────────────────────────────
+
+services:
+  PaymentService:
+    primary_team: payment-platform
+    escalation_team: platform-leads
+    category: app
+    description: Core payment processing service — checkout, authorisation, settlement
+
+  PaymentGateway:
+    primary_team: payment-platform
+    escalation_team: platform-leads
+    category: app
+    description: External payment gateway integration layer
+
+  BillingService:
+    primary_team: payment-platform
+    escalation_team: platform-leads
+    category: app
+    description: Subscription and invoice management
+
+# ─── Authentication & Identity ────────────────────────────────────────────────
+
+  AuthService:
+    primary_team: identity-platform
+    escalation_team: security-ops
+    category: security
+    description: User authentication, session management, token issuance
+
+  IdentityProvider:
+    primary_team: identity-platform
+    escalation_team: security-ops
+    category: security
+    description: OAuth2 / OIDC identity provider
+
+  SessionStore:
+    primary_team: identity-platform
+    escalation_team: security-ops
+    category: app
+    description: Distributed session cache backing AuthService
+
+# ─── API Gateways ─────────────────────────────────────────────────────────────
+
+  APIGateway:
+    primary_team: platform-engineering
+    escalation_team: platform-leads
+    category: app
+    description: Public-facing API gateway — routing, rate limiting, auth enforcement
+
+  InternalAPIGateway:
+    primary_team: platform-engineering
+    escalation_team: platform-leads
+    category: app
+    description: Internal service mesh entry point
+
+# ─── Databases ────────────────────────────────────────────────────────────────
+
+  DatabaseCluster:
+    primary_team: database-ops
+    escalation_team: infra-leads
+    category: infra
+    description: Primary relational database cluster (read + write replicas)
+
+  ReadReplica:
+    primary_team: database-ops
+    escalation_team: infra-leads
+    category: infra
+    description: Read-only database replica pool
+
+  CacheCluster:
+    primary_team: database-ops
+    escalation_team: infra-leads
+    category: infra
+    description: Distributed in-memory cache (Redis/Memcached)
+
+  SearchIndex:
+    primary_team: database-ops
+    escalation_team: platform-engineering
+    category: data
+    description: Search indexing service (Elasticsearch / Azure Cognitive Search)
+
+# ─── Messaging Systems ────────────────────────────────────────────────────────
+
+  MessageBroker:
+    primary_team: messaging-platform
+    escalation_team: platform-leads
+    category: infra
+    description: Event streaming / message broker (e.g. Kafka, Azure Service Bus)
+
+  NotificationService:
+    primary_team: messaging-platform
+    escalation_team: platform-leads
+    category: app
+    description: User-facing notification delivery (push, email, SMS)
+
+  EventHub:
+    primary_team: messaging-platform
+    escalation_team: infra-leads
+    category: infra
+    description: Azure Event Hub ingestion layer
+
+# ─── Frontend Delivery ────────────────────────────────────────────────────────
+
+  WebFrontend:
+    primary_team: frontend-platform
+    escalation_team: platform-leads
+    category: app
+    description: Customer-facing web application
+
+  CDN:
+    primary_team: frontend-platform
+    escalation_team: infra-leads
+    category: network
+    description: Content delivery network — static asset serving
+
+  MobileAPIBackend:
+    primary_team: frontend-platform
+    escalation_team: platform-leads
+    category: app
+    description: Mobile app backend (BFF layer)
+
+# ─── Data / ETL ───────────────────────────────────────────────────────────────
+
+  ETLPipeline:
+    primary_team: data-engineering
+    escalation_team: data-leads
+    category: data
+    description: Batch ETL jobs — extract, transform, load into data warehouse
+
+  DataWarehouse:
+    primary_team: data-engineering
+    escalation_team: data-leads
+    category: data
+    description: Analytical data store
+
+  StreamProcessor:
+    primary_team: data-engineering
+    escalation_team: data-leads
+    category: data
+    description: Real-time stream processing (Spark Streaming, Azure Stream Analytics)
+
+# ─── Infrastructure ───────────────────────────────────────────────────────────
+
+  LoadBalancer:
+    primary_team: infra-ops
+    escalation_team: infra-leads
+    category: infra
+    description: Network load balancer
+
+  KubernetesCluster:
+    primary_team: infra-ops
+    escalation_team: infra-leads
+    category: infra
+    description: Container orchestration cluster
+
+  NetworkService:
+    primary_team: infra-ops
+    escalation_team: infra-leads
+    category: network
+    description: Network fabric, VPN, DNS, firewall
+
+  StorageService:
+    primary_team: infra-ops
+    escalation_team: infra-leads
+    category: infra
+    description: Object / block storage (Azure Blob, managed disks)
+
+# ─── Security (always hard-gated to security-ops via Q-005 / FR-028) ──────────
+
+  SecurityMonitoring:
+    primary_team: security-ops
+    escalation_team: security-leads
+    category: security
+    description: SIEM, threat detection, anomaly alerting
+
+  VaultService:
+    primary_team: security-ops
+    escalation_team: security-leads
+    category: security
+    description: Secrets management and key vault
+
+# ─── Default Fallback ─────────────────────────────────────────────────────────
+
+default_routing:
+  primary_team: on-call
+  escalation_team: engineering-leads
+  routing_fallback: true
+  note: >
+    Used by Routing Agent when the incident's service field does not match any
+    known service slug. Sets routing_fallback=true and routing_confidence to low
+    (<0.4) in the routing output. See quirks.md Q-010.
+
+# ─── Team Directory ───────────────────────────────────────────────────────────
+# Informational — not used by the routing agent directly.
+
+teams:
+  payment-platform:     { display: "Payment Platform Engineering" }
+  identity-platform:    { display: "Identity & Access Platform" }
+  platform-engineering: { display: "Platform Engineering" }
+  platform-leads:       { display: "Platform Engineering Leadership" }
+  database-ops:         { display: "Database Operations" }
+  infra-ops:            { display: "Infrastructure Operations" }
+  infra-leads:          { display: "Infrastructure Leadership" }
+  messaging-platform:   { display: "Messaging Platform Engineering" }
+  frontend-platform:    { display: "Frontend Platform Engineering" }
+  data-engineering:     { display: "Data Engineering" }
+  data-leads:           { display: "Data Engineering Leadership" }
+  security-ops:         { display: "Security Operations" }
+  security-leads:       { display: "Security Leadership" }
+  on-call:              { display: "General On-Call (fallback)" }
+  engineering-leads:    { display: "Engineering Leadership" }

@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "recommendation.schema.json",
+  "title": "Recommendation",
+  "description": "Output of the Recommendation Agent. Provides actionable remediation steps.",
+  "type": "object",
+  "required": ["incident_id", "recommended_actions", "confidence"],
+  "additionalProperties": false,
+  "properties": {
+    "incident_id": {
+      "type": "string"
+    },
+    "recommended_actions": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Prioritised list of remediation steps. First item is the most important.",
+      "items": {
+        "type": "object",
+        "required": ["action", "priority", "expected_impact"],
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "Concrete step to take."
+          },
+          "priority": {
+            "type": "string",
+            "enum": ["high", "medium", "low"],
+            "description": "Relative priority of this action within the recommendation set (not the incident priority)."
+          },
+          "expected_impact": {
+            "type": "string",
+            "description": "Expected outcome if this action is taken."
+          }
+        }
+      }
+    },
+    "quick_fix": {
+      "type": ["string", "null"],
+      "description": "Single fastest mitigation if available. Null if no safe quick fix exists."
+    },
+    "rollback_option": {
+      "type": ["string", "null"],
+      "description": "Rollback procedure if primary actions fail or worsen the incident. Null if not applicable."
+    },
+    "runbook_ref": {
+      "type": ["string", "null"],
+      "description": "Reference to a relevant runbook or playbook."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Model confidence in the relevance of these recommendations."
+    }
+  }
+}

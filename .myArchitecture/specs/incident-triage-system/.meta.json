@@ -1,0 +1,12 @@
+{
+  "id": "spec/incident-triage-system",
+  "title": "Incident Triage System — AI-Assisted Decision Intelligence Layer",
+  "description": "Schema-driven, state-machine-based multi-agent system that ingests incident signals, classifies severity and urgency, diagnoses root causes, recommends remediation, routes to the correct team, and gates high-risk decisions through a human-in-the-loop approval flow.",
+  "mode": "myarchitecture",
+  "created": "2026-06-22",
+  "updated": "2026-06-22",
+  "owner": "",
+  "status": "draft",
+  "phase": "setup",
+  "tags": ["incident-management", "agentic", "azure", "hitl", "evaluation-driven"]
+}

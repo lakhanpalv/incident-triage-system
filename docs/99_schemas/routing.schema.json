@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "routing.schema.json",
+  "title": "Routing",
+  "description": "Output of the Routing Agent. Determines team assignment and escalation behavior.",
+  "type": "object",
+  "required": ["incident_id", "target_team", "escalation_level", "routing_confidence"],
+  "additionalProperties": false,
+  "properties": {
+    "incident_id": {
+      "type": "string"
+    },
+    "target_team": {
+      "type": "string",
+      "description": "Team responsible for handling this incident."
+    },
+    "escalation_level": {
+      "type": "string",
+      "enum": ["L1", "L2", "L3", "SEV_ESCALATION"],
+      "description": "Who gets paged. Driven by computed priority: P1→SEV_ESCALATION, P2→L3, P3→L2, P4→L1."
+    },
+    "routing_confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Confidence that the target_team is the correct assignment."
+    },
+    "routing_fallback": {
+      "type": "boolean",
+      "description": "True if target_team is the on-call fallback rather than a precise team match.",
+      "default": false
+    },
+    "reasoning": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Reasoning steps that determined the team assignment."
+    }
+  }
+}

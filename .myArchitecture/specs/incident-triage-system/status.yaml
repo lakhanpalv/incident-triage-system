@@ -1,0 +1,109 @@
+# Status tracking for specification phases
+# This file tracks progress through the spec-driven development workflow
+
+# Spec metadata
+spec_id: "spec/incident-triage-system"
+slug: "incident-triage-system"
+title: "Incident Triage System — AI-Assisted Decision Intelligence Layer"
+mode: "greenfield"
+active: true
+created_at: "2026-06-22"
+
+# Phase tracking — 5 states: not_started | in_progress | ready_for_approval | completed
+# Agents set ready_for_approval and STOP. Human runs /approve <phase> to advance.
+phases:
+  requirements:
+    status: "completed"
+    artifact: "requirements.md"
+    agent: "Zoya"
+    started_at: "2026-06-22"
+    ready_for_approval_at: "2026-06-23"
+    approved_by: "Vivek Lakhanpal"
+    approved_at: "2026-06-23"
+    critique_run: true
+    rubric_grade: "B"
+    rubric_score: 39
+    rubric_date: "2026-06-23"
+  design:
+    status: "completed"
+    artifact: "design.md"
+    agent: "Paulo"
+    started_at: "2026-06-23"
+    ready_for_approval_at: "2026-06-23"
+    approved_by: "Vivek Lakhanpal"
+    approved_at: "2026-06-24"
+    critique_run: true
+    rubric_grade: "B"
+    rubric_score: 40
+    rubric_date: "2026-06-23"
+    sub_artifacts:
+      functional-spec:
+        status: "completed"
+        artifact: "functional-spec.md"
+        agent: "Zoya"
+        started_at: "2026-06-23"
+        ready_for_approval_at: "2026-06-23"
+      adrs:
+        status: "ready_for_approval"
+        count: 6
+        artifacts:
+          - ADR-001
+          - ADR-002
+          - ADR-003
+          - ADR-004
+          - ADR-005
+          - ADR-006
+      cdrs:
+        status: "ready_for_approval"
+        count: 2
+        artifacts:
+          - CDR-001
+          - CDR-002
+      pdrs:
+        status: "ready_for_approval"
+        count: 5
+        artifacts:
+          - PDR-001
+          - PDR-002
+          - PDR-003
+          - PDR-004
+          - PDR-005
+  test-plan:
+    status: "not_started"
+    artifact: "test-plan.md"
+    agent: "Maia"
+    started_at: null
+    ready_for_approval_at: null
+    approved_by: null
+    approved_at: null
+    critique_run: false
+  tasks:
+    status: "not_started"
+    artifact: "tasks.md"
+    agent: "Soren"
+    started_at: null
+    ready_for_approval_at: null
+    approved_by: null
+    approved_at: null
+    critique_run: false
+  implementation:
+    status: "not_started"
+    artifact: "src/"
+    agent: "Axel"
+    started_at: null
+    ready_for_approval_at: null
+    approved_by: null
+    approved_at: null
+    critique_run: false
+  validation:
+    status: "not_started"
+    artifact: "validation.md"
+    agent: "Maia"
+    started_at: null
+    ready_for_approval_at: null
+    approved_by: null
+    approved_at: null
+    critique_run: false
+
+# Recovery log (populated if phase gate was overridden)
+recovery: []

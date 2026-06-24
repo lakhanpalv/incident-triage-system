@@ -1,0 +1,85 @@
+# Priority Matrix — Orchestrator Canonical Source
+#
+# Priority is computed deterministically by the orchestrator from severity × urgency.
+# Agents NEVER output priority. This file is the single source of truth.
+#
+# Usage: load this at orchestrator startup; index as matrix[severity][urgency]
+
+matrix:
+  Sev0:
+    Critical: P1
+    High:     P1
+    Medium:   P1
+    Low:      P1
+  Sev1:
+    Critical: P1
+    High:     P1
+    Medium:   P2
+    Low:      P2
+  Sev2:
+    Critical: P2
+    High:     P2
+    Medium:   P3
+    Low:      P3
+  Sev3:
+    Critical: P3
+    High:     P3
+    Medium:   P4
+    Low:      P4
+
+# Priority → Escalation Level mapping (also orchestrator-computed, used by Routing Agent as reference)
+escalation_level:
+  P1: SEV_ESCALATION
+  P2: L3
+  P3: L2
+  P4: L1
+
+# HITL trigger rules — evaluated by orchestrator at the HITL gate
+# escalation_mode is set to the FIRST matching rule (rules evaluated top-to-bottom)
+# Rules evaluated top-to-bottom; FIRST match wins.
+hitl_trigger_rules:
+  - condition: "environment in [dev, staging, qa, loadtest]"
+    hitl_required: false
+    escalation_mode: autonomous
+    note: "Non-production override — always autonomous regardless of priority or category"
+
+  - condition: "triage_outcome == validation_failure"
+    hitl_required: true
+    escalation_mode: degraded
+    note: "Schema validation failed after retry — human must review raw output"
+
+  - condition: "category == security"
+    hitl_required: true
+    escalation_mode: blocking
+    note: "Security hard gate — unconditional blocking HITL regardless of severity or confidence"
+
+  - condition: "severity == Sev0"
+    hitl_required: true
+    escalation_mode: blocking
+    note: "Complete outage — orchestrator pauses and waits for human approval before final decision"
+
+  - condition: "severity == Sev1"
+    hitl_required: true
+    escalation_mode: non_blocking
+    note: "Major degradation — preliminary decision returned immediately, human notified in parallel"
+
+  - condition: "priority == P2 and classification_confidence < 0.5"
+    hitl_required: true
+    escalation_mode: degraded
+    note: "Low-confidence high-impact — partial result returned, human notified"
+
+  - condition: "classification_confidence < 0.5"
+    hitl_required: true
+    escalation_mode: non_blocking
+    note: "Any low-confidence output regardless of priority triggers non-blocking HITL"
+
+  - condition: "default"
+    hitl_required: false
+    escalation_mode: autonomous
+
+# Priority response SLA targets (informational — not enforced by this system)
+sla:
+  P1: "respond immediately"
+  P2: "respond within 30 minutes"
+  P3: "respond within 4 hours"
+  P4: "normal queue"

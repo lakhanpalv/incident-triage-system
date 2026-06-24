@@ -1,0 +1,151 @@
+# =============================================================================
+# Decision Records Registry — Template
+# =============================================================================
+#
+# THE SINGLE SOURCE OF TRUTH for all architectural (ADR), product (PDR),
+# and context/agent-behavior (CDR) decisions in this project.
+#
+# AGENT READ PROTOCOL (applies to ALL agents, every session):
+# -----------------------------------------------------------
+# 1. Read this file at the start of any spec-related work
+# 2. For every record with enforcement_level: strict  → constraints are BLOCKING
+# 3. For every record with enforcement_level: recommended → apply as best practice
+# 4. For every record with enforcement_level: none  → informational only
+# 5. Read the actual record file for records relevant to your current domain
+#
+# File locations:
+#   ADR-### → .myArchitecture/steering/decisions/adrs/ADR-###.md
+#   PDR-### → .myArchitecture/steering/decisions/pdrs/PDR-###.md
+#   CDR-### → .myArchitecture/steering/decisions/cdrs/CDR-###.md
+#
+# WHEN CREATING A NEW DECISION RECORD (ADR, PDR, or CDR):
+# -------------------------------------------------------
+# 1. Create the .md file in the correct folder (adr/, pdr/, or cdr/)
+# 2. Add a new entry to the "records" section below
+# 3. Update connected_specs when the record affects specific specs
+# 4. Update the spec's inputDocuments list in "specifications" below
+#
+# DECISION FLAG PROTOCOL (any agent may use this):
+# -------------------------------------------------
+# When any agent identifies a decision point that should be documented,
+# emit this marker in the response:
+#
+#   DECISION: [type=ADR|PDR|CDR] [domain] — [one-line description]
+#   Trigger: [what surfaced this decision]
+#   Options: [option A] vs [option B]
+#   Stakeholder: [who must decide]
+#
+# When a DECISION: flag appears:
+#   - Paulo handles ADR/CDR flags (architectural or agent-behavior decisions)
+#   - Soren handles PDR flags (product or scope decisions)
+#   - User is prompted: "Create a decision record? Run /decision-record [type] [title]"
+#   - Once formalized, the flag is replaced with the record ID (e.g. ADR-003)
+#
+# WHEN IS EACH TYPE USED?
+# -------------------------
+# ADR (Architecture Decision Record) — tier 1
+#   Use for: tech stack, frameworks, data models, APIs, infrastructure, security patterns
+#   Owner: Paulo | Trigger: design phase, any architectural choice point
+#   No sign-off required; Paulo creates on behalf of team
+#
+# PDR (Product Decision Record) — tier 2
+#   Use for: feature scope, UX direction, prioritization, business rules, compliance
+#   Owner: Soren + Zoya | Trigger: requirements phase, product trade-off surfaced
+#   Requires dual sign-off: ProductSignOff + UXSignOff before requirements gate closes
+#
+# CDR (Context Decision Record) — tier 3
+#   Use for: AI agent behavior, enforcement rules, automation constraints, LLM patterns
+#   Owner: any agent | Trigger: agent behavioral standard or constraint discovery
+#   LLM-CONTEXT YAML block makes constraints machine-parseable
+#
+# =============================================================================
+
+metadata:
+  version: "2.0"
+  created: "{{createdDate}}"
+  lastUpdated: "{{createdDate}}"
+  description: "Central registry of all ADR/PDR/CDR decision records and their spec connections"
+
+# -----------------------------------------------------------------------------
+# Records
+# -----------------------------------------------------------------------------
+# Add one entry per decision record. Keep in ascending ID order per tier.
+# All agents read this section to discover active constraints.
+# Replace the template placeholders below with real decisions as they are made.
+#
+# Decision record lifecycle: draft → ready_for_approval → approved | superseded
+# Paulo sets ready_for_approval and stops. Human runs /approve <ID> to advance.
+records:
+  # --- Architecture Decision Records (ADR) -----------------------------------
+  - id: ADR-001
+    title: "Template - Architecture Decision"
+    tier: adr
+    status: proposed                 # proposed | accepted | deprecated | superseded
+    date: "{{createdDate}}"
+    enforcement_level: none          # none | recommended | strict
+    domain: []                       # tags: [database, auth, frontend, security, infra, ...]
+    description: "Template placeholder. Replace with a real architectural decision."
+    file: ".myArchitecture/steering/decisions/adrs/ADR-001.md"
+    connected_specs: []
+    approval_status: "draft"         # draft | ready_for_approval | approved | superseded
+    approved_by: null
+    approved_at: null
+    critique_run: false
+
+  # --- Product Decision Records (PDR) ----------------------------------------
+  - id: PDR-001
+    title: "Template - Product Decision"
+    tier: pdr
+    status: proposed
+    date: "{{createdDate}}"
+    enforcement_level: none
+    domain: []                       # tags: [ux, scope, priority, compliance, ...]
+    description: "Template placeholder. Replace with a real product decision."
+    file: ".myArchitecture/steering/decisions/pdrs/PDR-001.md"
+    sign_off:
+      product: ""                    # "Name (YYYY-MM-DD)" when signed
+      ux: ""
+    connected_specs: []
+    approval_status: "draft"         # draft | ready_for_approval | approved | superseded
+    approved_by: null
+    approved_at: null
+    critique_run: false
+
+  # --- Context Decision Records (CDR) ----------------------------------------
+  - id: CDR-001
+    title: "Template - Context Decision"
+    tier: cdr
+    status: proposed
+    date: "{{createdDate}}"
+    enforcement_level: recommended
+    domain: []                       # tags: [tdd, traceability, gates, agent-behavior, ...]
+    description: "Template placeholder. Replace with a real agent behavior decision."
+    file: ".myArchitecture/steering/decisions/cdrs/CDR-001.md"
+    connected_specs: []
+    approval_status: "draft"         # draft | ready_for_approval | approved | superseded
+    approved_by: null
+    approved_at: null
+    critique_run: false
+
+# (Add new records here as they are created — never renumber existing IDs)
+
+# -----------------------------------------------------------------------------
+# Specifications
+# -----------------------------------------------------------------------------
+# Each spec entry declares which decision records constrain its implementation.
+# Add an entry when a spec is created; update inputDocuments as records are added.
+#
+# Note: CDRs with enforcement_level: strict apply to ALL specs regardless of
+# whether they are listed in inputDocuments.
+#
+# Example:
+#   - name: user-auth
+#     title: "User Authentication"
+#     created: "{{createdDate}}"
+#     description: "OAuth2 + JWT authentication flow"
+#     inputDocuments:
+#       - ADR-001   # PostgreSQL database choice
+#       - ADR-002   # JWT token strategy
+#       - PDR-001   # Mobile-first UX requirement
+#       - CDR-002   # TDD enforcement (also global)
+specifications: []

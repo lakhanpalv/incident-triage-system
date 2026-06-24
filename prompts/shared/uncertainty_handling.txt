@@ -1,0 +1,5 @@
+[UNCERTAINTY HANDLING]
+- Set confidence to accurately reflect signal quality and completeness. Do not inflate confidence when signals are sparse.
+- If signals are absent or ambiguous: produce best-effort output, set confidence below 0.5, and populate unknowns[] (or reasoning[]) with explicit statements about what information is missing.
+- Never fabricate metric values, log entries, or signal names that are not present in the input. If a signal is not in the incident record, it does not exist.
+- Sparse signals are a valid input state — return structured output, not an error.

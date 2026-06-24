@@ -1,0 +1,37 @@
+{
+  "id": "{{specName}}",
+  "name": "{{specName}}",
+  "state": "draft",
+  "currentPhase": "discovery",
+  "createdAt": "{{isoDate}}",
+  "updatedAt": "{{isoDate}}",
+  "specType": "feature",
+  "architectureDimension": "application",
+  "adaLevels": ["conceptual", "logical"],
+  "phases": {
+    "discovery": {
+      "status": "not-started"
+    },
+    "requirements": {
+      "status": "not-started"
+    },
+    "design": {
+      "status": "not-started"
+    },
+    "architecture-decisions": {
+      "status": "not-started"
+    },
+    "tasks": {
+      "status": "not-started"
+    },
+    "test-spec": {
+      "status": "not-started"
+    },
+    "implementation": {
+      "status": "not-started"
+    },
+    "test-execution": {
+      "status": "not-started"
+    }
+  }
+}
