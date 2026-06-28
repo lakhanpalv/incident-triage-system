@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-074",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "help-widget",
+  "environment": "production",
+  "description": "Help widget animation stuttering in Safari browser on macOS. Visual glitch only. No functional impact. Low priority CSS fix.",
+  "signals": []
+}

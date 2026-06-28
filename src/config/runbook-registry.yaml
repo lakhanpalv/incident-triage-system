@@ -1,0 +1,81 @@
+# TRACE: FR-022, ADR-006, PDR-003, TASK-004
+# Runbook registry — category + affected_layer to runbook identifier mapping.
+# Parseable as RunbookRegistry Pydantic model (src/schemas/runbook_registry.py).
+# Governed by PDR-003: all changes require approval from platform-ops team lead.
+# See ADR-006: this file is version-controlled and bundled with deployment — no
+# runtime database queries for runbook resolution.
+#
+# Lookup order: runbooks[category][affected_layer] → fallback to runbooks[category][default]
+# → fallback to top-level default key (FR-022: default must be RB-DEFAULT-ONCALL-001).
+
+metadata:
+  version: "1.0"
+  last_updated: "2026-06-24"
+
+# Global default: used when no category/layer match found (FR-022).
+default: "RB-DEFAULT-ONCALL-001"
+
+runbooks:
+  # Infrastructure incidents: disk, compute, or network fabric failures at the
+  # infrastructure layer. RB-DB-FAILOVER-001 covers data-layer failures hosted
+  # on infrastructure (e.g., managed disk failures triggering DB failover).
+  infra:
+    infrastructure: "RB-INFRA-OUTAGE-001"
+    data: "RB-DB-FAILOVER-001"
+    network: "RB-INFRA-NETWORK-001"
+    application: "RB-INFRA-APP-RESTART-001"
+    security: "RB-INFRA-SECURITY-PATCH-001"
+    unknown: "RB-DEFAULT-ONCALL-001"
+    default: "RB-INFRA-OUTAGE-001"
+
+  # Application incidents: deployment regressions, code errors, memory leaks.
+  app:
+    application: "RB-APP-DEPLOY-ROLLBACK-001"
+    data: "RB-APP-DATA-CORRUPTION-001"
+    infrastructure: "RB-APP-INFRA-DEPENDENCY-001"
+    network: "RB-APP-NETWORK-TIMEOUT-001"
+    security: "RB-APP-SECURITY-VULN-001"
+    unknown: "RB-DEFAULT-ONCALL-001"
+    default: "RB-APP-DEPLOY-ROLLBACK-001"
+
+  # Network incidents: connectivity failures, BGP issues, DNS outages.
+  network:
+    network: "RB-NET-OUTAGE-001"
+    infrastructure: "RB-NET-INFRA-001"
+    application: "RB-NET-APP-CONNECTIVITY-001"
+    data: "RB-NET-DATA-TRANSFER-001"
+    security: "RB-NET-SECURITY-DDOS-001"
+    unknown: "RB-DEFAULT-ONCALL-001"
+    default: "RB-NET-OUTAGE-001"
+
+  # Security incidents: credential exposure, application breaches, data exfiltration.
+  # Security incidents always route to security-ops regardless of layer (FR-028).
+  security:
+    security: "RB-SEC-CRED-EXPOSURE-001"
+    application: "RB-SEC-APP-BREACH-001"
+    data: "RB-SEC-DATA-BREACH-001"
+    infrastructure: "RB-SEC-INFRA-COMPROMISE-001"
+    network: "RB-SEC-NETWORK-INTRUSION-001"
+    unknown: "RB-SEC-CRED-EXPOSURE-001"
+    default: "RB-SEC-CRED-EXPOSURE-001"
+
+  # Data incidents: pipeline failures, ETL errors, data consistency issues.
+  data:
+    data: "RB-DATA-PIPELINE-FAILURE-001"
+    infrastructure: "RB-DATA-INFRA-001"
+    application: "RB-DATA-APP-QUERY-001"
+    network: "RB-DATA-NETWORK-LATENCY-001"
+    security: "RB-DATA-SECURITY-BREACH-001"
+    unknown: "RB-DEFAULT-ONCALL-001"
+    default: "RB-DATA-PIPELINE-FAILURE-001"
+
+  # Unknown category: insufficient signal to classify — always falls back to default
+  # on-call runbook so an operator is engaged immediately (FR-022).
+  unknown:
+    infrastructure: "RB-DEFAULT-ONCALL-001"
+    application: "RB-DEFAULT-ONCALL-001"
+    network: "RB-DEFAULT-ONCALL-001"
+    security: "RB-DEFAULT-ONCALL-001"
+    data: "RB-DEFAULT-ONCALL-001"
+    unknown: "RB-DEFAULT-ONCALL-001"
+    default: "RB-DEFAULT-ONCALL-001"

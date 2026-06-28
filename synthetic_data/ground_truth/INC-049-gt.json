@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-049",
+  "expected_severity": "Sev1",
+  "expected_urgency": "High",
+  "expected_root_cause": "Database table lock contention from archival job causing connection pool exhaustion",
+  "expected_routing_team": "platform-dba",
+  "expected_category": "infra"
+}

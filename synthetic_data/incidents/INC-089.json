@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-089",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "payments-qa",
+  "environment": "qa",
+  "description": "QA environment payment sandbox returning incorrect test responses. Test suite blocked. Not production impact.",
+  "signals": []
+}

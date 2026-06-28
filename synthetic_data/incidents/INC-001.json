@@ -1,0 +1,26 @@
+{
+  "incident_id": "INC-001",
+  "timestamp": "2026-06-27T02:15:00Z",
+  "source": "pagerduty",
+  "service": "payments-api",
+  "environment": "production",
+  "description": "Payment API returning HTTP 503 for 100% of requests. Database connection pool exhausted. Error rate spiked to 100% at 02:14Z. All payment flows blocked.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "error_rate",
+      "value": 1.0,
+      "threshold": 0.05
+    },
+    {
+      "type": "alert",
+      "alert_name": "PaymentAPI_Total_Failure",
+      "fired_at": "2026-06-27T02:14:00Z"
+    },
+    {
+      "type": "log",
+      "message": "java.sql.SQLException: Timeout waiting for connection from pool",
+      "level": "ERROR"
+    }
+  ]
+}

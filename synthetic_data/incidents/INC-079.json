@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-079",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "rate-limiter",
+  "environment": "production",
+  "description": "Rate limiter incorrectly throttling premium tier users at standard tier rate. Config mismatch after upgrade. Revenue impact.",
+  "signals": []
+}

@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-097",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "mobile-push-service",
+  "environment": "production",
+  "description": "Push notification delivery rate dropped to 85% (SLA 99%). APNS certificate expiry in 2 days causing iOS delivery failures. Android unaffected.",
+  "signals": []
+}

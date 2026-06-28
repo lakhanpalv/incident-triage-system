@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-043",
+  "expected_severity": "Sev3",
+  "expected_urgency": "Low",
+  "expected_root_cause": "Anomalous plugin behaviour with no matching known failure pattern",
+  "expected_routing_team": "default-oncall",
+  "expected_category": "unknown"
+}

@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-096",
+  "expected_severity": "Sev3",
+  "expected_urgency": "Low",
+  "expected_root_cause": "Expected CPU spike during scheduled nightly batch run",
+  "expected_routing_team": "app-ops",
+  "expected_category": "app"
+}

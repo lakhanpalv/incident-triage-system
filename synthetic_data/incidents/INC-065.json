@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-065",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "data-warehouse",
+  "environment": "production",
+  "description": "Data warehouse nightly refresh took 14 hours (expected 2 hours). SLA breach. Cause: statistics not updated after large table load. Query plans suboptimal.",
+  "signals": []
+}

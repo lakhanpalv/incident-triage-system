@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-056",
+  "expected_severity": "Sev2",
+  "expected_urgency": "Medium",
+  "expected_root_cause": "Storage tier migration IOPS saturation causing collateral slowdown",
+  "expected_routing_team": "infra-ops",
+  "expected_category": "infra"
+}

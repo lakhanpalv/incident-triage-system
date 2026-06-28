@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-052",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "node-exporter",
+  "environment": "production",
+  "description": "Disk IOPS saturated on node-exporter-host-01. I/O wait at 85%. Application reads/writes slow.",
+  "signals": []
+}

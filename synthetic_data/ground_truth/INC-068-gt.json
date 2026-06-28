@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-068",
+  "expected_severity": "Sev1",
+  "expected_urgency": "High",
+  "expected_root_cause": "Vault performance replication failure blocking secret reads after leader election",
+  "expected_routing_team": "security-ops",
+  "expected_category": "security"
+}

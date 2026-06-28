@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-028",
+  "expected_severity": "Sev3",
+  "expected_urgency": "Low",
+  "expected_root_cause": "TLS certificate expiring in 21 days requiring renewal approval",
+  "expected_routing_team": "security-ops",
+  "expected_category": "security"
+}

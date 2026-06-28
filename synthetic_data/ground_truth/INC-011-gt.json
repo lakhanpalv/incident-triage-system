@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-011",
+  "expected_severity": "Sev1",
+  "expected_urgency": "High",
+  "expected_root_cause": "Warehouse API rate limiting causing inventory sync failure and overselling",
+  "expected_routing_team": "integrations-team",
+  "expected_category": "app"
+}

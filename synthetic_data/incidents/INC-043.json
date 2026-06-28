@@ -1,0 +1,16 @@
+{
+  "incident_id": "INC-043",
+  "timestamp": "2026-06-27T17:00:00Z",
+  "source": "monitoring",
+  "service": "custom-plugin-host",
+  "environment": "production",
+  "description": "Custom plugin runtime showing errors but classification unclear. Metrics show anomaly but no specific threshold crossed. Pattern not matching any known failure mode.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "anomaly_score",
+      "value": 0.78,
+      "threshold": 0.8
+    }
+  ]
+}

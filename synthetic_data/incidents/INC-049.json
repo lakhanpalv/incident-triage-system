@@ -1,0 +1,32 @@
+{
+  "incident_id": "INC-049",
+  "timestamp": "2026-06-27T14:00:00Z",
+  "source": "alerts",
+  "service": "order-processing-pipeline",
+  "environment": "production",
+  "description": "Order processing pipeline experiencing degraded performance. This incident has been building for the past 3 hours and involves multiple contributing factors that need to be considered holistically. Firstly, the primary order database is showing elevated write latency at 3200ms average compared to the normal 200ms baseline. This appears to be related to a table lock contention issue on the orders table, specifically the order_status column, which is being updated by both the main application and a background archival job that was recently enabled. The background archival job was added in deployment v4.2.1 which went live at 11:00Z today. The deployment was approved by senior engineer but the load testing did not account for concurrent write patterns. Additionally, we have noticed that the connection pool on the order-service is exhausted with all 100 connections in use, which is amplifying the problem as new requests queue up waiting for a connection. The connection pool exhaustion was triggered by the increased latency causing connections to be held for longer. This is a classic thundering herd problem. The on-call engineer attempted a rollback of v4.2.1 but the rollback itself failed because of a database schema migration that cannot be reversed automatically. We are now in a situation where we cannot roll back and cannot roll forward without resolving the lock contention first. The recommended path forward from the DBA team is to kill the archival job, release the table locks, and then carefully restart the connection pool. However this carries a risk of data inconsistency if any in-flight archival transactions are not properly handled. Finance team has been notified as order creation is impacted. SRE team lead has been paged.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "db_write_latency_ms",
+      "value": 3200,
+      "threshold": 200
+    },
+    {
+      "type": "metric",
+      "name": "connection_pool_available",
+      "value": 0,
+      "threshold": 10
+    },
+    {
+      "type": "log",
+      "message": "ConnectionPoolExhaustedException: all 100 connections in use",
+      "level": "ERROR"
+    },
+    {
+      "type": "alert",
+      "alert_name": "OrderDB_LockContention_High",
+      "fired_at": "2026-06-27T13:45:00Z"
+    }
+  ]
+}

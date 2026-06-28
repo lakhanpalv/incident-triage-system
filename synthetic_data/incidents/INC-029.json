@@ -1,0 +1,16 @@
+{
+  "incident_id": "INC-029",
+  "timestamp": "2026-06-27T17:45:00Z",
+  "source": "datadog",
+  "service": "translation-service",
+  "environment": "production",
+  "description": "Translation API returning slightly higher latency for Japanese locale. P95 at 850ms (threshold 600ms). All other locales nominal. Likely character encoding overhead. No errors.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "p95_latency_ms",
+      "value": 850,
+      "threshold": 600
+    }
+  ]
+}

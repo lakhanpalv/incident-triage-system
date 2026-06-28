@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-108",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "realtime-sync",
+  "environment": "production",
+  "description": "Real-time sync between primary and secondary data centres broken. Failover would result in data loss of up to 15 minutes. DR readiness compromised.",
+  "signals": []
+}

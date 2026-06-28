@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-101",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "gateway-ratelimit",
+  "environment": "production",
+  "description": "Rate limiting rules at API gateway not applied uniformly. 2 of 5 gateway nodes missing updated ruleset after partial deployment.",
+  "signals": []
+}

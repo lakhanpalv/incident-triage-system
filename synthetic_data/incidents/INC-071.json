@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-071",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "api-gateway",
+  "environment": "staging",
+  "description": "API gateway in staging returning 502 on 25% of requests. Blocking test suite runs. Config mismatch between staging and prod.",
+  "signals": []
+}

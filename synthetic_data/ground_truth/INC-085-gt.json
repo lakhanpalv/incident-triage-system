@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-085",
+  "expected_severity": "Sev2",
+  "expected_urgency": "Medium",
+  "expected_root_cause": "WebSocket timeout misconfiguration causing 30-second connection drops",
+  "expected_routing_team": "network-ops",
+  "expected_category": "network"
+}

@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-107",
+  "expected_severity": "Sev2",
+  "expected_urgency": "Medium",
+  "expected_root_cause": "mTLS cert rotation not completed by all partners causing 401 errors",
+  "expected_routing_team": "integrations-team",
+  "expected_category": "app"
+}

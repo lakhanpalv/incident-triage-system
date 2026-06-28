@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-092",
+  "expected_severity": "Sev0",
+  "expected_urgency": "Critical",
+  "expected_root_cause": "Identity provider SSO service completely down blocking all user authentication",
+  "expected_routing_team": "identity-team",
+  "expected_category": "security"
+}

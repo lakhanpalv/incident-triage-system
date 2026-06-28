@@ -1,0 +1,21 @@
+{
+  "incident_id": "INC-030",
+  "timestamp": "2026-06-27T03:00:00Z",
+  "source": "monitoring",
+  "service": "api-gateway",
+  "environment": "production",
+  "description": "Unusual API access pattern detected. 50,000 requests in 10 minutes from single IP range targeting /admin endpoints. WAF blocking 95% but 5% reaching origin. Possible brute-force credential attack.",
+  "signals": [
+    {
+      "type": "alert",
+      "alert_name": "WAF_Anomaly_High_Volume",
+      "fired_at": "2026-06-27T02:58:00Z"
+    },
+    {
+      "type": "metric",
+      "name": "blocked_request_rate",
+      "value": 0.95,
+      "threshold": 0.99
+    }
+  ]
+}

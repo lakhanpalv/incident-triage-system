@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-055",
+  "expected_severity": "Sev1",
+  "expected_urgency": "High",
+  "expected_root_cause": "SSL termination failure on load balancer causing HTTPS connection resets",
+  "expected_routing_team": "network-ops",
+  "expected_category": "infra"
+}

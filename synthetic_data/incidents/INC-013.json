@@ -1,0 +1,21 @@
+{
+  "incident_id": "INC-013",
+  "timestamp": "2026-06-27T20:10:00Z",
+  "source": "pagerduty",
+  "service": "billing-service",
+  "environment": "production",
+  "description": "Billing calculation errors detected. 2% of invoices generating incorrect amounts. VAT computation off by rounding error introduced in last deployment. Finance team alerted.",
+  "signals": [
+    {
+      "type": "log",
+      "message": "ArithmeticException: Rounding error in VAT calculation",
+      "level": "ERROR"
+    },
+    {
+      "type": "metric",
+      "name": "billing_error_rate",
+      "value": 0.02,
+      "threshold": 0.001
+    }
+  ]
+}

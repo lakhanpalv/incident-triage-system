@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-085",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "api-gateway-v2",
+  "environment": "production",
+  "description": "API gateway WebSocket connections dropping after 30 seconds. Timeout configuration mismatch between gateway and upstream service.",
+  "signals": []
+}

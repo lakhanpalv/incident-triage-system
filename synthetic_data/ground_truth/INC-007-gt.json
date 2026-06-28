@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-007",
+  "expected_severity": "Sev1",
+  "expected_urgency": "High",
+  "expected_root_cause": "Memory leak in model serving causing CPU saturation and latency degradation",
+  "expected_routing_team": "ml-platform",
+  "expected_category": "app"
+}

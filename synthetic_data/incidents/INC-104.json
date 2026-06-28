@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-104",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "backup-validator",
+  "environment": "production",
+  "description": "Backup validation job failing checksum verification on 2 of 50 backup shards. Possible bit rot on storage tier. Resharding in progress.",
+  "signals": []
+}

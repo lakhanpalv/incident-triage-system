@@ -2,78 +2,44 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "ground_truth.schema.json",
   "title": "GroundTruth",
-  "description": "Expected correct agent outputs for a given incident. Used to score evaluation runs against all four agents plus the derived priority.",
+  "description": "Expected correct agent outputs for a given incident. Used to score evaluation runs. TRACE: FR-043, FR-047, TC-133.",
   "type": "object",
   "required": [
+    "incident_id",
     "expected_severity",
     "expected_urgency",
-    "expected_priority",
     "expected_root_cause",
-    "expected_team",
-    "hitl_required"
+    "expected_routing_team",
+    "expected_category"
   ],
   "additionalProperties": false,
   "properties": {
+    "incident_id": {
+      "type": "string",
+      "description": "Identifier of the incident this ground truth record corresponds to."
+    },
     "expected_severity": {
       "type": "string",
       "enum": ["Sev0", "Sev1", "Sev2", "Sev3"],
-      "description": "Expected Classification Agent severity output."
+      "description": "Expected Classification Agent severity output. TRACE: FR-043, TC-133."
     },
     "expected_urgency": {
       "type": "string",
       "enum": ["Critical", "High", "Medium", "Low"],
-      "description": "Expected Classification Agent urgency output."
+      "description": "Expected Classification Agent urgency output. TRACE: FR-043, TC-133."
     },
-    "expected_priority": {
+    "expected_root_cause": {
       "type": "string",
-      "enum": ["P1", "P2", "P3", "P4"],
-      "description": "Expected derived priority. Must be consistent with severity x urgency matrix."
+      "description": "Expected most_likely_cause free text from Diagnosis Agent. TRACE: FR-047, TC-133."
+    },
+    "expected_routing_team": {
+      "type": "string",
+      "description": "Expected target_team free text from Routing Agent. TRACE: FR-047, TC-133."
     },
     "expected_category": {
       "type": "string",
       "enum": ["infra", "app", "network", "security", "data", "unknown"],
-      "description": "Expected Classification Agent category output."
-    },
-    "expected_root_cause": {
-      "type": "string",
-      "description": "Expected most_likely_cause from Diagnosis Agent."
-    },
-    "failure_category": {
-      "type": "string",
-      "enum": [
-        "resource_exhaustion",
-        "deployment",
-        "dependency",
-        "network",
-        "config",
-        "data_corruption",
-        "traffic_spike",
-        "unknown"
-      ],
-      "description": "Canonical failure type for this scenario."
-    },
-    "resolution_class": {
-      "type": "string",
-      "enum": ["scaling", "rollback", "restart", "config_fix", "dependency_fix", "manual_intervention"],
-      "description": "Expected class of remediation from Recommendation Agent."
-    },
-    "expected_team": {
-      "type": "string",
-      "description": "Expected target_team from Routing Agent."
-    },
-    "expected_escalation_level": {
-      "type": "string",
-      "enum": ["L1", "L2", "L3", "SEV_ESCALATION"],
-      "description": "Expected escalation_level from Routing Agent."
-    },
-    "hitl_required": {
-      "type": "boolean",
-      "description": "Whether HITL approval is expected for this incident."
-    },
-    "triage_outcome": {
-      "type": "string",
-      "enum": ["action_required", "monitoring", "clarification_needed", "escalate"],
-      "description": "Expected overall triage disposition."
+      "description": "Expected Classification Agent category output. TRACE: FR-043, TC-133."
     }
   }
 }

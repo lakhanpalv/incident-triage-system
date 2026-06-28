@@ -1,0 +1,15 @@
+{
+  "incident_id": "INC-019",
+  "timestamp": "2026-06-27T16:00:00Z",
+  "source": "monitoring",
+  "service": "ml-training-pipeline",
+  "environment": "production",
+  "description": "Nightly ML model training job failed at epoch 45/100. GPU memory allocation error. Job will be automatically retried at 02:00Z. No user-facing impact. Model version unchanged.",
+  "signals": [
+    {
+      "type": "log",
+      "message": "CUDA OutOfMemoryError: failed to allocate 2.4 GB",
+      "level": "ERROR"
+    }
+  ]
+}

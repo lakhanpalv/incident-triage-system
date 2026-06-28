@@ -1,0 +1,22 @@
+{
+  "incident_id": "INC-021",
+  "timestamp": "2026-06-27T19:00:00Z",
+  "source": "alerts",
+  "service": "audit-log-service",
+  "environment": "production",
+  "description": "Audit log write throughput below threshold. 850 writes/sec vs expected 2000/sec. Disk I/O wait elevated on audit-db-02. Non-critical \u2014 audit trail intact, just slow.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "writes_per_sec",
+      "value": 850,
+      "threshold": 2000
+    },
+    {
+      "type": "metric",
+      "name": "disk_io_wait_ms",
+      "value": 45,
+      "threshold": 10
+    }
+  ]
+}

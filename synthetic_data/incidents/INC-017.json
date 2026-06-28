@@ -1,0 +1,15 @@
+{
+  "incident_id": "INC-017",
+  "timestamp": "2026-06-27T15:30:00Z",
+  "source": "monitoring",
+  "service": "session-service",
+  "environment": "production",
+  "description": "Session token expiry occurring 15 minutes early due to clock skew on 2 of 8 session servers. Approximately 3% of users experiencing unexpected logouts. Root cause: NTP drift on session-node-04 and session-node-07.",
+  "signals": [
+    {
+      "type": "log",
+      "message": "Token expired prematurely: clock_skew=15m on session-node-04",
+      "level": "WARN"
+    }
+  ]
+}

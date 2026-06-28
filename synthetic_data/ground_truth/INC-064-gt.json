@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-064",
+  "expected_severity": "Sev2",
+  "expected_urgency": "Medium",
+  "expected_root_cause": "Istio sidecar injection failure after version upgrade incompatibility",
+  "expected_routing_team": "platform-eng",
+  "expected_category": "network"
+}

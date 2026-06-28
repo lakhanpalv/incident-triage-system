@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-072",
+  "expected_severity": "Sev3",
+  "expected_urgency": "Low",
+  "expected_root_cause": "Missing environment variable causing auth service crash in dev environment",
+  "expected_routing_team": "app-ops",
+  "expected_category": "app"
+}

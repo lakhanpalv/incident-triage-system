@@ -1,0 +1,16 @@
+{
+  "incident_id": "INC-026",
+  "timestamp": "2026-06-27T16:30:00Z",
+  "source": "datadog",
+  "service": "logging-aggregator",
+  "environment": "production",
+  "description": "Log aggregation service slightly behind. 2-minute indexing lag for log search (threshold 5 minutes). No logs lost. Caused by spike in verbose debug logging from one service.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "indexing_lag_seconds",
+      "value": 120,
+      "threshold": 300
+    }
+  ]
+}

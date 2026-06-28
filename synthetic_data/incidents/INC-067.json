@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-067",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "db-replica",
+  "environment": "production",
+  "description": "Read replica replication lag at 45 minutes. Read queries returning stale data. Cause: long-running transaction on primary blocking replication slot.",
+  "signals": []
+}

@@ -1,0 +1,13 @@
+{
+  "_comment": "Baseline evaluation results — committed to git (explicitly un-ignored). Updated after each approved release. CI uses this file for FR-053 regression comparison.",
+  "_trace": "FR-053, FS-014, TC-174, TASK-044",
+  "run_id": "baseline-wave5-mock-20260628",
+  "created_at": "2026-06-28T01:03:35+00:00",
+  "mock_run": true,
+  "dataset": "synthetic_data/ (110 incident/ground_truth pairs)",
+  "severity_accuracy": 1.0,
+  "root_cause_accuracy": 1.0,
+  "schema_failure_count": 0,
+  "schema_adherence": 1.0,
+  "results": []
+}

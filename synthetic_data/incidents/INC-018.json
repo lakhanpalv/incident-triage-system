@@ -1,0 +1,22 @@
+{
+  "incident_id": "INC-018",
+  "timestamp": "2026-06-27T12:45:00Z",
+  "source": "alerts",
+  "service": "webhook-service",
+  "environment": "production",
+  "description": "Webhook delivery retry queue growing. 1,200 undelivered webhooks in queue (threshold 500). External endpoint timeouts causing retries. Not a data loss scenario \u2014 all events persisted.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "retry_queue_depth",
+      "value": 1200,
+      "threshold": 500
+    },
+    {
+      "type": "metric",
+      "name": "external_timeout_rate",
+      "value": 0.15,
+      "threshold": 0.05
+    }
+  ]
+}

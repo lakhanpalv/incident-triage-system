@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-026",
+  "expected_severity": "Sev3",
+  "expected_urgency": "Low",
+  "expected_root_cause": "Debug log volume spike causing minor log indexing lag",
+  "expected_routing_team": "platform-eng",
+  "expected_category": "infra"
+}

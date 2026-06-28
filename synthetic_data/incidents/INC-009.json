@@ -1,0 +1,21 @@
+{
+  "incident_id": "INC-009",
+  "timestamp": "2026-06-27T15:00:00Z",
+  "source": "pagerduty",
+  "service": "notification-service",
+  "environment": "production",
+  "description": "Email notification delivery failing. Bounce rate at 35%. SMTP relay connection failures. 12,000 notifications queued but undelivered. SLA breach if unresolved in 2 hours.",
+  "signals": [
+    {
+      "type": "log",
+      "message": "SMTPConnectionError: Connection refused to smtp.internal:587",
+      "level": "ERROR"
+    },
+    {
+      "type": "metric",
+      "name": "delivery_failure_rate",
+      "value": 0.35,
+      "threshold": 0.02
+    }
+  ]
+}

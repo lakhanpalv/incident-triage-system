@@ -1,39 +1,54 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "routing.schema.json",
-  "title": "Routing",
-  "description": "Output of the Routing Agent. Determines team assignment and escalation behavior.",
+  "title": "RoutingResult",
+  "description": "Output of the Routing Agent. Determines team assignment and escalation behavior. TRACE: FR-024, FR-025, FR-026, FR-027, FR-029, TC-190.",
   "type": "object",
-  "required": ["incident_id", "target_team", "escalation_level", "routing_confidence"],
+  "required": [
+    "incident_id",
+    "target_team",
+    "escalation_level",
+    "escalation_mode",
+    "routing_confidence",
+    "routing_fallback",
+    "routing_reasoning"
+  ],
   "additionalProperties": false,
   "properties": {
     "incident_id": {
-      "type": "string"
+      "type": "string",
+      "description": "Unique identifier for the incident being routed. TRACE: FR-024."
     },
     "target_team": {
       "type": "string",
-      "description": "Team responsible for handling this incident."
+      "minLength": 1,
+      "description": "Non-empty team name responsible for handling this incident. TRACE: FR-025, FR-026."
     },
     "escalation_level": {
       "type": "string",
-      "enum": ["L1", "L2", "L3", "SEV_ESCALATION"],
-      "description": "Who gets paged. Driven by computed priority: P1→SEV_ESCALATION, P2→L3, P3→L2, P4→L1."
+      "enum": ["SEV_ESCALATION", "L2", "L1"],
+      "description": "Who gets paged. Exactly three levels: SEV_ESCALATION (critical), L2 (elevated), L1 (standard). TRACE: FR-024, FR-027."
+    },
+    "escalation_mode": {
+      "type": "string",
+      "enum": ["blocking", "non_blocking", "degraded", "autonomous"],
+      "description": "How escalation proceeds: blocking halts pipeline, non_blocking continues, degraded uses safe defaults, autonomous proceeds without human. TRACE: FR-027, FR-029."
     },
     "routing_confidence": {
-      "type": "number",
-      "minimum": 0.0,
-      "maximum": 1.0,
-      "description": "Confidence that the target_team is the correct assignment."
+      "type": "string",
+      "enum": ["high", "medium", "low"],
+      "description": "Confidence level that target_team is the correct assignment. TRACE: FR-025, TC-190."
     },
     "routing_fallback": {
       "type": "boolean",
-      "description": "True if target_team is the on-call fallback rather than a precise team match.",
-      "default": false
+      "default": false,
+      "description": "True if target_team is the on-call fallback rather than a precise team match. TRACE: FR-026."
     },
-    "reasoning": {
+    "routing_reasoning": {
       "type": "array",
       "items": { "type": "string" },
-      "description": "Reasoning steps that determined the team assignment."
+      "default": [],
+      "description": "Reasoning steps that determined the team assignment. TRACE: FR-029."
     }
   }
 }

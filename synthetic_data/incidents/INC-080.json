@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-080",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "image-resize-service",
+  "environment": "production",
+  "description": "Image resizing service memory usage growing. OOM risk in 6 hours if not restarted. Gradual leak in JPEG transcoding library.",
+  "signals": []
+}

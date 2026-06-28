@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-048",
+  "expected_severity": "Sev2",
+  "expected_urgency": "High",
+  "expected_root_cause": "SQL injection attempt blocked by WAF with no data breach",
+  "expected_routing_team": "security-ops",
+  "expected_category": "security"
+}

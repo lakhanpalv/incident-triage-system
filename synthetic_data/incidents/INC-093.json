@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-093",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "message-queue",
+  "environment": "production",
+  "description": "Message queue cluster disk full. New messages rejected. Existing messages safe. Needs immediate disk expansion.",
+  "signals": []
+}

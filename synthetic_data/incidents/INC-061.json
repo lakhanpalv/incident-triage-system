@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-061",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "product-catalog",
+  "environment": "production",
+  "description": "Product catalog search returning no results for 20% of queries. Elasticsearch mapping issue after index rebuild. Customers unable to find products.",
+  "signals": []
+}

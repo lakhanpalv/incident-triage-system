@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-087",
+  "expected_severity": "Sev1",
+  "expected_urgency": "High",
+  "expected_root_cause": "Log shipper crash causing 45-minute audit trail gap affecting compliance",
+  "expected_routing_team": "security-ops",
+  "expected_category": "security"
+}

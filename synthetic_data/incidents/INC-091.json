@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-091",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "payment-gateway-v3",
+  "environment": "production",
+  "description": "Payment gateway complete outage. No transactions processing. Bank connection pool exhausted. Revenue loss critical.",
+  "signals": []
+}

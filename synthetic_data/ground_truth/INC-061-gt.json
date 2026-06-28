@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-061",
+  "expected_severity": "Sev1",
+  "expected_urgency": "High",
+  "expected_root_cause": "Elasticsearch mapping corruption causing 20% of catalog queries to fail",
+  "expected_routing_team": "search-platform",
+  "expected_category": "app"
+}

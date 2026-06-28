@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-100",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "api-docs",
+  "environment": "production",
+  "description": "API documentation site returning 404 for some versioned endpoints. Stale Swagger config after API version bump. Developer-facing only.",
+  "signals": []
+}

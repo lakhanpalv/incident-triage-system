@@ -1,0 +1,16 @@
+{
+  "incident_id": "INC-014",
+  "timestamp": "2026-06-27T09:30:00Z",
+  "source": "monitoring",
+  "service": "reporting-service",
+  "environment": "production",
+  "description": "Report generation taking longer than expected. P90 latency at 45 seconds (threshold 10s). No errors, but users experiencing slow dashboard loads. Non-critical background jobs affected.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "p90_latency_ms",
+      "value": 45000,
+      "threshold": 10000
+    }
+  ]
+}

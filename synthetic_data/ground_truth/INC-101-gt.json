@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-101",
+  "expected_severity": "Sev2",
+  "expected_urgency": "Medium",
+  "expected_root_cause": "Partial gateway deployment causing non-uniform rate limiting rules",
+  "expected_routing_team": "network-ops",
+  "expected_category": "network"
+}

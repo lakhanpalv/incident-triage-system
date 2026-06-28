@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-025",
+  "timestamp": "2026-06-27T08:45:00Z",
+  "source": "manual",
+  "service": "email-template-service",
+  "environment": "production",
+  "description": "HTML rendering inconsistency in email templates on Outlook 2016. CSS inline styles not applied correctly in older email client. Modern clients unaffected. Low priority cosmetic fix.",
+  "signals": []
+}

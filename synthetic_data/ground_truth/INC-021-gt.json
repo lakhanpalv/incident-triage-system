@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-021",
+  "expected_severity": "Sev2",
+  "expected_urgency": "Medium",
+  "expected_root_cause": "Disk I/O wait causing audit log write throughput degradation",
+  "expected_routing_team": "platform-dba",
+  "expected_category": "data"
+}

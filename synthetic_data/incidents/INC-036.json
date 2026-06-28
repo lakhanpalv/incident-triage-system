@@ -1,0 +1,21 @@
+{
+  "incident_id": "INC-036",
+  "timestamp": "2026-06-27T10:15:00Z",
+  "source": "alerts",
+  "service": "load-balancer",
+  "environment": "production",
+  "description": "Load balancer health check failures for 3 of 12 backend nodes. Affected nodes removed from rotation. Overall capacity at 75%. No user-visible errors but headroom reduced.",
+  "signals": [
+    {
+      "type": "alert",
+      "alert_name": "LB_HealthCheck_Failures",
+      "fired_at": "2026-06-27T10:12:00Z"
+    },
+    {
+      "type": "metric",
+      "name": "healthy_backend_count",
+      "value": 9,
+      "threshold": 10
+    }
+  ]
+}

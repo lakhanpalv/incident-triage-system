@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-054",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "container-registry",
+  "environment": "production",
+  "description": "Container image pull rate throttled by registry. New pod startups delayed 8 minutes. Likely exceeded registry bandwidth quota.",
+  "signals": []
+}

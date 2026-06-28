@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-002",
+  "expected_severity": "Sev0",
+  "expected_urgency": "Critical",
+  "expected_root_cause": "Auth service total outage blocking all user logins",
+  "expected_routing_team": "identity-team",
+  "expected_category": "app"
+}

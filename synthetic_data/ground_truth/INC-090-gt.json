@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-090",
+  "expected_severity": "Sev3",
+  "expected_urgency": "Low",
+  "expected_root_cause": "Load test runner OOM at 100k concurrent users due to infra sizing",
+  "expected_routing_team": "infra-ops",
+  "expected_category": "infra"
+}

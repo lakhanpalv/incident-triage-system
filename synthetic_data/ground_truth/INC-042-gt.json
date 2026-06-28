@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-042",
+  "expected_severity": "Sev2",
+  "expected_urgency": "Medium",
+  "expected_root_cause": "Alert from undocumented service with no runbook or owner available",
+  "expected_routing_team": "default-oncall",
+  "expected_category": "unknown"
+}

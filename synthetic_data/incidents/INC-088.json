@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-088",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "experimental-svc",
+  "environment": "production",
+  "description": "Experimental service showing anomalous behaviour during feature flag rollout. Unclear if expected. Rollout paused pending investigation.",
+  "signals": []
+}

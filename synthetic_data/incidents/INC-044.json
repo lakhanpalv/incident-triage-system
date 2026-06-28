@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-044",
+  "timestamp": "2026-06-27T20:00:00Z",
+  "source": "manual",
+  "service": "beta-experiment-xyz",
+  "environment": "production",
+  "description": "Beta experiment showing unexpected behaviour. Team is not sure if this is a bug or intended. Needs investigation but not urgent. No user impact reported.",
+  "signals": []
+}

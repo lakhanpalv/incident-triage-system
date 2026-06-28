@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-074",
+  "expected_severity": "Sev3",
+  "expected_urgency": "Low",
+  "expected_root_cause": "Safari CSS animation glitch in help widget with no functional impact",
+  "expected_routing_team": "frontend-team",
+  "expected_category": "app"
+}

@@ -1,0 +1,16 @@
+{
+  "incident_id": "INC-023",
+  "timestamp": "2026-06-27T11:30:00Z",
+  "source": "monitoring",
+  "service": "metrics-aggregator",
+  "environment": "production",
+  "description": "Minor memory usage increase on metrics aggregator. At 65% (threshold 80%). Steady linear growth over past week. No operational impact. Routine investigation needed.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "memory_usage_percent",
+      "value": 65,
+      "threshold": 80
+    }
+  ]
+}

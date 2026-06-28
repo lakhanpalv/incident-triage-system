@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-022",
+  "expected_severity": "Sev3",
+  "expected_urgency": "Low",
+  "expected_root_cause": "Timezone localisation bug in admin portal date display",
+  "expected_routing_team": "frontend-team",
+  "expected_category": "app"
+}

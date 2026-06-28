@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-055",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "load-balancer-v2",
+  "environment": "production",
+  "description": "SSL termination failing on load balancer. All HTTPS traffic returning connection reset. HTTP traffic unaffected. Certificate reload needed.",
+  "signals": []
+}

@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-096",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "batch-processor",
+  "environment": "production",
+  "description": "CPU spike on batch processing server during expected nightly batch run. Alert fired at 03:00Z. Batch completed successfully. No service degradation.",
+  "signals": []
+}

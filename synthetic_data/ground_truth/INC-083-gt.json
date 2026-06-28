@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-083",
+  "expected_severity": "Sev2",
+  "expected_urgency": "Medium",
+  "expected_root_cause": "Cache eviction policy misconfiguration causing stale ML feature values",
+  "expected_routing_team": "ml-platform",
+  "expected_category": "data"
+}

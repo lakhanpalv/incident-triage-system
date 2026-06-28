@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-067",
+  "expected_severity": "Sev2",
+  "expected_urgency": "Medium",
+  "expected_root_cause": "Long-running primary transaction blocking replica replication slot",
+  "expected_routing_team": "platform-dba",
+  "expected_category": "data"
+}

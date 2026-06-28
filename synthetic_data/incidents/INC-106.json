@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-106",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "event-sourcing-store",
+  "environment": "production",
+  "description": "Event store append latency at 12 seconds (SLA 500ms). Caused by Cosmos DB request unit throttling. RU provisioning insufficient for current write load.",
+  "signals": []
+}

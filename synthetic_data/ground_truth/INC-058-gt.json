@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-058",
+  "expected_severity": "Sev1",
+  "expected_urgency": "High",
+  "expected_root_cause": "Pricing calculation bug producing negative bundle prices",
+  "expected_routing_team": "billing-team",
+  "expected_category": "app"
+}

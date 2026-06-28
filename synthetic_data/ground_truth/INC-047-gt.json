@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-047",
+  "expected_severity": "Sev0",
+  "expected_urgency": "Critical",
+  "expected_root_cause": "Redis cluster failure causing cascading outage across checkout search recommendations",
+  "expected_routing_team": "platform-eng",
+  "expected_category": "infra"
+}

@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-109",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "cdn-purge-service",
+  "environment": "production",
+  "description": "CDN cache purge API returning timeout after content deployment. Stale content served for up to 15 minutes post-deploy. Automation fix applied.",
+  "signals": []
+}

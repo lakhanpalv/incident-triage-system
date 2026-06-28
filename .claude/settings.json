@@ -3,7 +3,12 @@
     "Stop": [
       {
         "matcher": "",
-        "hooks": ["powershell -NonInteractive -File .claude/hooks/track-session.ps1"]
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NonInteractive -File .claude/hooks/track-session.ps1"
+          }
+        ]
       }
     ]
   }

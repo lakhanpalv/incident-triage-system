@@ -1,0 +1,21 @@
+{
+  "incident_id": "INC-048",
+  "timestamp": "2026-06-27T19:00:00Z",
+  "source": "monitoring",
+  "service": "api-gateway",
+  "environment": "production",
+  "description": "SQL injection attempt detected in /api/v2/search query parameter. WAF blocked the attempt. No data was accessed. Service operating normally. Attack originated from IP 203.0.113.42.",
+  "signals": [
+    {
+      "type": "alert",
+      "alert_name": "WAF_SQL_Injection_Detected",
+      "fired_at": "2026-06-27T18:58:00Z"
+    },
+    {
+      "type": "metric",
+      "name": "error_rate",
+      "value": 0.001,
+      "threshold": 0.05
+    }
+  ]
+}

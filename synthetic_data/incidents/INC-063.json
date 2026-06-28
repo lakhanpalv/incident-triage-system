@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-063",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "vpn-gateway",
+  "environment": "production",
+  "description": "VPN gateway throughput degraded. Remote workers experiencing 3x latency. Cause: certificate renegotiation overhead from recent cert rotation.",
+  "signals": []
+}

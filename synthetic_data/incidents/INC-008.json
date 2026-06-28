@@ -1,0 +1,22 @@
+{
+  "incident_id": "INC-008",
+  "timestamp": "2026-06-27T13:15:00Z",
+  "source": "alerts",
+  "service": "user-service",
+  "environment": "production",
+  "description": "User profile updates failing at 40% rate. Password resets not completing. Profile image uploads timing out. Database write latency at 4500ms average.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "db_write_latency_ms",
+      "value": 4500,
+      "threshold": 500
+    },
+    {
+      "type": "metric",
+      "name": "error_rate",
+      "value": 0.4,
+      "threshold": 0.05
+    }
+  ]
+}

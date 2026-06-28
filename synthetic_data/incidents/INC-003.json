@@ -1,0 +1,22 @@
+{
+  "incident_id": "INC-003",
+  "timestamp": "2026-06-27T08:00:00Z",
+  "source": "monitoring",
+  "service": "data-pipeline",
+  "environment": "production",
+  "description": "Core data ingestion pipeline completely stopped. No events processed in last 30 minutes. Kafka consumer group lag at 2.5M messages. Downstream analytics dashboards showing stale data.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "kafka_consumer_lag",
+      "value": 2500000,
+      "threshold": 10000
+    },
+    {
+      "type": "metric",
+      "name": "events_processed_per_min",
+      "value": 0,
+      "threshold": 5000
+    }
+  ]
+}

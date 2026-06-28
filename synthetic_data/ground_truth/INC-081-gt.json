@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-081",
+  "expected_severity": "Sev1",
+  "expected_urgency": "High",
+  "expected_root_cause": "Race condition in idempotency key generation causing intermittent double charges",
+  "expected_routing_team": "billing-team",
+  "expected_category": "app"
+}

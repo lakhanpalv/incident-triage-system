@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-082",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "clickstream-pipeline",
+  "environment": "production",
+  "description": "Clickstream data pipeline dropping 5% of events due to Kafka producer misconfiguration. Analytics underreporting user activity. Config fix deployed.",
+  "signals": []
+}

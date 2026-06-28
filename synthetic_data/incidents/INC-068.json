@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-068",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "secret-vault",
+  "environment": "production",
+  "description": "HashiCorp Vault performance replication broken after leader election. Applications unable to read secrets. Service degraded awaiting manual replication resync.",
+  "signals": []
+}

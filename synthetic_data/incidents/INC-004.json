@@ -1,0 +1,21 @@
+{
+  "incident_id": "INC-004",
+  "timestamp": "2026-06-27T11:45:00Z",
+  "source": "alerts",
+  "service": "api-gateway",
+  "environment": "production",
+  "description": "API gateway cluster experiencing complete network partition. All external traffic dropped. No packets routed since 11:43Z. BGP routes withdrawn.",
+  "signals": [
+    {
+      "type": "alert",
+      "alert_name": "Network_Partition_Critical",
+      "fired_at": "2026-06-27T11:43:00Z"
+    },
+    {
+      "type": "metric",
+      "name": "packets_dropped_rate",
+      "value": 1.0,
+      "threshold": 0.01
+    }
+  ]
+}

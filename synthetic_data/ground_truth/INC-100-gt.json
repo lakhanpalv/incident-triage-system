@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-100",
+  "expected_severity": "Sev3",
+  "expected_urgency": "Low",
+  "expected_root_cause": "Stale Swagger config causing 404 in API documentation for versioned endpoints",
+  "expected_routing_team": "platform-eng",
+  "expected_category": "app"
+}

@@ -1,0 +1,21 @@
+{
+  "incident_id": "INC-051",
+  "timestamp": "2026-06-27T16:00:00Z",
+  "source": "alerts",
+  "service": "internal-tool-xr9",
+  "environment": "production",
+  "description": "Alert from service 'internal-tool-xr9' \u2014 no runbook found, no team ownership in CMDB. Service appears to be a one-off internal tool. CPU at 100%, service unresponsive.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "cpu_percent",
+      "value": 100,
+      "threshold": 80
+    },
+    {
+      "type": "alert",
+      "alert_name": "Service_Unresponsive",
+      "fired_at": "2026-06-27T15:58:00Z"
+    }
+  ]
+}

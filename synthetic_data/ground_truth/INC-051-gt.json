@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-051",
+  "expected_severity": "Sev2",
+  "expected_urgency": "Medium",
+  "expected_root_cause": "Unknown service unresponsive with no team ownership in CMDB",
+  "expected_routing_team": "default-oncall",
+  "expected_category": "unknown"
+}

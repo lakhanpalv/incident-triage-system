@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-066",
+  "expected_severity": "Sev1",
+  "expected_urgency": "High",
+  "expected_root_cause": "Kafka Streams state store corruption requiring 6-hour event reprocessing",
+  "expected_routing_team": "data-platform",
+  "expected_category": "data"
+}

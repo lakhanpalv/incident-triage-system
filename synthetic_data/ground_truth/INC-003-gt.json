@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-003",
+  "expected_severity": "Sev0",
+  "expected_urgency": "Critical",
+  "expected_root_cause": "Kafka consumer pipeline stopped with critical message lag",
+  "expected_routing_team": "data-platform",
+  "expected_category": "data"
+}

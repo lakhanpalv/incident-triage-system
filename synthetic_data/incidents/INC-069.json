@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-069",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "waf-cluster",
+  "environment": "production",
+  "description": "WAF rule update deployed with overly aggressive regex causing 3% false positive rate on legitimate requests. Customer impact. Rule rollback pending review.",
+  "signals": []
+}

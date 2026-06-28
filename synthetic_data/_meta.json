@@ -1,0 +1,44 @@
+{
+  "_trace": "FR-047, TC-177, TASK-041",
+  "description": "Synthetic incident evaluation dataset — 110 labelled incident/ground_truth pairs.",
+  "generated_at": "2026-06-27",
+  "total_incidents": 110,
+  "coverage": {
+    "severity_levels": {
+      "Sev0": 9,
+      "Sev1": 29,
+      "Sev2": 48,
+      "Sev3": 24,
+      "requirement": ">=5 each"
+    },
+    "categories": {
+      "infra": 25,
+      "app": 36,
+      "data": 14,
+      "network": 13,
+      "security": 13,
+      "unknown": 9,
+      "requirement": ">=5 each"
+    },
+    "environments": {
+      "production": 105,
+      "staging": 2,
+      "development": 1,
+      "qa": 1,
+      "loadtest": 1
+    },
+    "edge_cases_covered": {
+      "Q-001_conflicting_signals": "INC-045, INC-096",
+      "Q-002_empty_signals": "INC-022, INC-025, INC-040, INC-041, INC-044, INC-046",
+      "Q-004_cascading_failure": "INC-047, INC-095",
+      "Q-005_security_no_outage": "INC-033, INC-048",
+      "Q-008_long_description": "INC-049",
+      "Q-009_non_production": "INC-050, INC-071, INC-072, INC-089, INC-090",
+      "Q-010_unknown_service": "INC-040, INC-041, INC-042, INC-043, INC-044, INC-051, INC-070, INC-088, INC-110"
+    }
+  },
+  "schema_references": {
+    "incident": "docs/99_schemas/incident.schema.json",
+    "ground_truth": "docs/99_schemas/ground_truth.schema.json"
+  }
+}

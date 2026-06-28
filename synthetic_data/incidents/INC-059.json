@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-059",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "subscription-service",
+  "environment": "production",
+  "description": "Subscription renewal emails sending 24 hours early for annual subscribers. Cosmetic but customer-facing. Root cause: daylight saving time calculation bug.",
+  "signals": []
+}

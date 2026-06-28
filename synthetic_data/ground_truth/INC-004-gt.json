@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-004",
+  "expected_severity": "Sev0",
+  "expected_urgency": "Critical",
+  "expected_root_cause": "Complete network partition dropping all external traffic",
+  "expected_routing_team": "network-ops",
+  "expected_category": "network"
+}

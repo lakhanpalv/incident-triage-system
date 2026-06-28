@@ -1,0 +1,27 @@
+{
+  "incident_id": "INC-045",
+  "timestamp": "2026-06-27T10:00:00Z",
+  "source": "datadog",
+  "service": "dev-cluster-worker",
+  "environment": "production",
+  "description": "High CPU alert on dev-cluster during load test. CPU at 95% but health checks passing and service responding normally. Load test is expected. Context: scheduled performance benchmark.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "cpu_percent",
+      "value": 95,
+      "threshold": 80
+    },
+    {
+      "type": "metric",
+      "name": "health_check_success_rate",
+      "value": 1.0,
+      "threshold": 0.95
+    },
+    {
+      "type": "alert",
+      "alert_name": "CPU_High_Dev_Cluster",
+      "fired_at": "2026-06-27T09:58:00Z"
+    }
+  ]
+}

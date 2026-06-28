@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-107",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "partner-api",
+  "environment": "production",
+  "description": "Partner API integration returning 401 errors for 15% of partner clients after Mutual TLS cert rotation. Some partners have not updated their client certs.",
+  "signals": []
+}

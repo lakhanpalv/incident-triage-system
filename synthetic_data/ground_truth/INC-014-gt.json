@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-014",
+  "expected_severity": "Sev2",
+  "expected_urgency": "Medium",
+  "expected_root_cause": "Slow query execution causing report generation latency",
+  "expected_routing_team": "app-ops",
+  "expected_category": "app"
+}

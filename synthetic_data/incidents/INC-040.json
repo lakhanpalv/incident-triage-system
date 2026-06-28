@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-040",
+  "timestamp": "2026-06-27T06:00:00Z",
+  "source": "manual",
+  "service": "legacy-crm",
+  "environment": "production",
+  "description": "Something is wrong with the CRM. Users are reporting errors but we don't have metrics. Support tickets increasing. Not sure what service or component is affected.",
+  "signals": []
+}

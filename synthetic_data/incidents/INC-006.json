@@ -1,0 +1,28 @@
+{
+  "incident_id": "INC-006",
+  "timestamp": "2026-06-27T09:05:00Z",
+  "source": "datadog",
+  "service": "checkout-service",
+  "environment": "production",
+  "description": "Checkout service error rate at 45%. Approximately 55% of users can complete purchases. Latency p99 at 8 seconds (threshold 2s). Pod memory at 90%.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "error_rate",
+      "value": 0.45,
+      "threshold": 0.05
+    },
+    {
+      "type": "metric",
+      "name": "p99_latency_ms",
+      "value": 8000,
+      "threshold": 2000
+    },
+    {
+      "type": "metric",
+      "name": "memory_usage_percent",
+      "value": 90,
+      "threshold": 80
+    }
+  ]
+}

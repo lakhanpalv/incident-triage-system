@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-084",
+  "expected_severity": "Sev1",
+  "expected_urgency": "High",
+  "expected_root_cause": "BGP session flapping causing periodic packet loss at edge router",
+  "expected_routing_team": "network-ops",
+  "expected_category": "network"
+}

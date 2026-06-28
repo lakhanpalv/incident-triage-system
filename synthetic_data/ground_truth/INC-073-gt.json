@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-073",
+  "expected_severity": "Sev0",
+  "expected_urgency": "Critical",
+  "expected_root_cause": "Trading platform order book service completely unavailable during market hours",
+  "expected_routing_team": "app-ops",
+  "expected_category": "app"
+}

@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-095",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "shared-config-service",
+  "environment": "production",
+  "description": "Shared configuration service down. Multiple downstream services failing due to config unavailability: api-gateway, auth-service, billing-service all impacted. Root trigger: config service cert expired.",
+  "signals": []
+}

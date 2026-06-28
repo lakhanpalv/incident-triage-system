@@ -1,0 +1,21 @@
+{
+  "incident_id": "INC-033",
+  "timestamp": "2026-06-27T11:00:00Z",
+  "source": "alerts",
+  "service": "user-service",
+  "environment": "production",
+  "description": "Security scanner detected hardcoded AWS credentials in recently deployed container image. Service running normally, no outage. Credentials have been rotated as precaution. Compliance team alerted.",
+  "signals": [
+    {
+      "type": "alert",
+      "alert_name": "CredentialScanner_Hardcoded_Secret",
+      "fired_at": "2026-06-27T10:55:00Z"
+    },
+    {
+      "type": "metric",
+      "name": "error_rate",
+      "value": 0.0,
+      "threshold": 0.05
+    }
+  ]
+}

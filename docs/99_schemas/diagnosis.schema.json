@@ -31,6 +31,7 @@
           "evidence": {
             "type": "array",
             "items": { "type": "string" },
+            "minItems": 1,
             "description": "Signal references or log excerpts supporting this hypothesis."
           },
           "affected_components": {
@@ -59,7 +60,18 @@
     "unknowns": {
       "type": "array",
       "items": { "type": "string" },
+      "default": [],
       "description": "Signals or context that were missing, ambiguous, or could not be explained."
+    },
+    "low_confidence": {
+      "type": "boolean",
+      "default": false,
+      "description": "True when the diagnosis confidence is below the acceptable threshold."
+    },
+    "diagnosis_unavailable": {
+      "type": "boolean",
+      "default": false,
+      "description": "True when diagnosis could not be produced (double-failure fallback path)."
     }
   }
 }

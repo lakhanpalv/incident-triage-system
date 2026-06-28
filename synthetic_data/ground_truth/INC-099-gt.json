@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-099",
+  "expected_severity": "Sev3",
+  "expected_urgency": "Low",
+  "expected_root_cause": "Marketing pixel 400 errors from Safari ITP privacy changes affecting analytics only",
+  "expected_routing_team": "frontend-team",
+  "expected_category": "app"
+}

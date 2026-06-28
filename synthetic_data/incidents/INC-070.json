@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-070",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "svc-prototype-99",
+  "environment": "production",
+  "description": "Alert from prototype service with no documentation. Low signal, no clear impact, no owner assigned yet.",
+  "signals": []
+}

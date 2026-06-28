@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-110",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "chaos-test-svc",
+  "environment": "production",
+  "description": "Chaos engineering test accidentally triggered in production during maintenance window. Impact contained. No customer-facing outage. Post-mortem scheduled.",
+  "signals": []
+}

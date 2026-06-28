@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-093",
+  "expected_severity": "Sev1",
+  "expected_urgency": "High",
+  "expected_root_cause": "Message queue disk full rejecting new messages requiring immediate expansion",
+  "expected_routing_team": "infra-ops",
+  "expected_category": "infra"
+}

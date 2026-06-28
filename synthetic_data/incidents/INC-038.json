@@ -1,0 +1,16 @@
+{
+  "incident_id": "INC-038",
+  "timestamp": "2026-06-27T08:30:00Z",
+  "source": "monitoring",
+  "service": "etl-pipeline",
+  "environment": "production",
+  "description": "ETL pipeline producing duplicate records in reporting database. 0.5% duplication rate detected by data quality checks. Root cause: at-least-once delivery without idempotency key. Duplicates being corrected by manual SQL.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "duplicate_record_rate",
+      "value": 0.005,
+      "threshold": 0.0001
+    }
+  ]
+}

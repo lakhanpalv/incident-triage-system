@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-059",
+  "expected_severity": "Sev2",
+  "expected_urgency": "Medium",
+  "expected_root_cause": "DST calculation error causing subscription renewal emails 24 hours early",
+  "expected_routing_team": "app-ops",
+  "expected_category": "app"
+}

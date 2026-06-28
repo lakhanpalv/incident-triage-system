@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-095",
+  "expected_severity": "Sev1",
+  "expected_urgency": "High",
+  "expected_root_cause": "Config service TLS cert expiry causing cascading downstream service failures",
+  "expected_routing_team": "platform-eng",
+  "expected_category": "infra"
+}

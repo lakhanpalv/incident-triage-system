@@ -1,0 +1,22 @@
+{
+  "incident_id": "INC-007",
+  "timestamp": "2026-06-27T10:30:00Z",
+  "source": "monitoring",
+  "service": "recommendation-engine",
+  "environment": "production",
+  "description": "Recommendation model serving latency degraded. P99 at 15 seconds, P50 at 3 seconds. CPU utilisation at 95%. Memory leak detected in model serving process \u2014 heap growing 50MB/hour.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "cpu_percent",
+      "value": 95,
+      "threshold": 80
+    },
+    {
+      "type": "trace",
+      "trace_id": "abc123",
+      "span_id": "def456",
+      "error_message": "DEADLINE_EXCEEDED: model inference took 18s"
+    }
+  ]
+}

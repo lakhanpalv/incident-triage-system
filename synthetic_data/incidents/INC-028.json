@@ -1,0 +1,15 @@
+{
+  "incident_id": "INC-028",
+  "timestamp": "2026-06-27T13:00:00Z",
+  "source": "monitoring",
+  "service": "certificate-manager",
+  "environment": "production",
+  "description": "TLS certificate for internal-api.corp expiring in 21 days (threshold 30 days). Auto-renewal queued but blocked by approval gate. No immediate impact. Action required before expiry.",
+  "signals": [
+    {
+      "type": "alert",
+      "alert_name": "TLS_Cert_Expiry_Warning",
+      "fired_at": "2026-06-27T13:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-016",
+  "expected_severity": "Sev2",
+  "expected_urgency": "Medium",
+  "expected_root_cause": "Disk utilisation approaching capacity limit in 48 hours",
+  "expected_routing_team": "infra-ops",
+  "expected_category": "infra"
+}

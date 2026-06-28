@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-083",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "ml-feature-store",
+  "environment": "production",
+  "description": "ML feature store returning stale feature values for 2% of lookups. Cache eviction policy misconfigured after recent memory upgrade.",
+  "signals": []
+}

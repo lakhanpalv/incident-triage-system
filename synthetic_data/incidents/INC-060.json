@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-060",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "api-v3",
+  "environment": "production",
+  "description": "API v3 deprecated endpoint still receiving 40% of traffic due to outdated client SDK. Endpoint scheduled for removal next week. Client migration incomplete.",
+  "signals": []
+}

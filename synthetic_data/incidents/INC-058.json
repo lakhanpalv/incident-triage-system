@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-058",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "price-engine",
+  "environment": "production",
+  "description": "Dynamic pricing engine producing negative prices for bundle products. Financial impact. Deployment rollback in progress.",
+  "signals": []
+}

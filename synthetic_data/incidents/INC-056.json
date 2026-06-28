@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-056",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "object-storage",
+  "environment": "production",
+  "description": "Object storage tier migration job consuming 100% of available IOPS. Causing collateral slowdown on all other storage operations.",
+  "signals": []
+}

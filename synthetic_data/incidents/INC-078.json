@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-078",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "proxy-cluster",
+  "environment": "production",
+  "description": "HTTP proxy cluster running low on file descriptors. Intermittent connection failures 2% of requests. File descriptor limit needs tuning.",
+  "signals": []
+}

@@ -1,0 +1,20 @@
+{
+  "incident_id": "INC-039",
+  "timestamp": "2026-06-27T15:00:00Z",
+  "source": "alerts",
+  "service": "database-backup-service",
+  "environment": "production",
+  "description": "Nightly database backup failed to complete. Backup at 85% when process was killed due to timeout. Last successful backup 25 hours ago. RPO now at risk. Manual backup triggered.",
+  "signals": [
+    {
+      "type": "alert",
+      "alert_name": "BackupJob_Timeout",
+      "fired_at": "2026-06-27T14:55:00Z"
+    },
+    {
+      "type": "log",
+      "message": "BackupTimeout: process exceeded 4h time limit at 85% completion",
+      "level": "ERROR"
+    }
+  ]
+}

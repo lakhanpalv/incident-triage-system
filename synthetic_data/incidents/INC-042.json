@@ -1,0 +1,15 @@
+{
+  "incident_id": "INC-042",
+  "timestamp": "2026-06-27T13:30:00Z",
+  "source": "alerts",
+  "service": "mystery-service-v2",
+  "environment": "production",
+  "description": "Alert fired from newly deployed service with no runbook. On-call engineer unfamiliar with service. No documentation available. Service owner OOO.",
+  "signals": [
+    {
+      "type": "alert",
+      "alert_name": "UnknownAlert_MysteryServiceV2",
+      "fired_at": "2026-06-27T13:25:00Z"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-046",
+  "expected_severity": "Sev2",
+  "expected_urgency": "Medium",
+  "expected_root_cause": "Unverifiable payment decline with observability stack unavailable",
+  "expected_routing_team": "app-ops",
+  "expected_category": "app"
+}

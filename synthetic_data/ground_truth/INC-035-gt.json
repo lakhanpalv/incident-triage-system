@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-035",
+  "expected_severity": "Sev2",
+  "expected_urgency": "Medium",
+  "expected_root_cause": "Cross-AZ packet loss indicating network fabric issue",
+  "expected_routing_team": "network-ops",
+  "expected_category": "network"
+}

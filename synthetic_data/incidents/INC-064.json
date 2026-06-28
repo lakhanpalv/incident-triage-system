@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-064",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "service-mesh",
+  "environment": "production",
+  "description": "Istio sidecar injection failing for new pod deployments. Existing pods unaffected. Recent Istio upgrade incompatibility with admission webhook.",
+  "signals": []
+}

@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-022",
+  "timestamp": "2026-06-27T10:00:00Z",
+  "source": "manual",
+  "service": "admin-portal",
+  "environment": "production",
+  "description": "Admin portal timezone display bug. Dates shown in UTC instead of local timezone for EU users. Cosmetic issue only, no data loss. Reported by support team.",
+  "signals": []
+}

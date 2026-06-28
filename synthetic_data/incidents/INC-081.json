@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-081",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "payment-processor",
+  "environment": "production",
+  "description": "Intermittent double-charge bug. 0.1% of transactions charged twice. Financial impact. Race condition in idempotency key generation suspected.",
+  "signals": []
+}

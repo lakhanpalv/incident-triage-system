@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-027",
+  "expected_severity": "Sev3",
+  "expected_urgency": "Low",
+  "expected_root_cause": "Scheduler transient timeout causing single cache warming cycle skip",
+  "expected_routing_team": "platform-eng",
+  "expected_category": "infra"
+}

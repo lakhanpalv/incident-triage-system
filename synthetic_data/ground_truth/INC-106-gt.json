@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-106",
+  "expected_severity": "Sev1",
+  "expected_urgency": "High",
+  "expected_root_cause": "Cosmos DB RU throttling causing event store append latency SLA breach",
+  "expected_routing_team": "platform-dba",
+  "expected_category": "data"
+}

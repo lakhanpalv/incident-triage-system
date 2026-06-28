@@ -1,0 +1,20 @@
+{
+  "incident_id": "INC-034",
+  "timestamp": "2026-06-27T09:15:00Z",
+  "source": "monitoring",
+  "service": "access-control-service",
+  "environment": "production",
+  "description": "Privilege escalation attempt detected. User account uid-8847 attempted to access admin API endpoint without admin role. Access denied by RBAC policy. No breach occurred. Audit trail clean.",
+  "signals": [
+    {
+      "type": "alert",
+      "alert_name": "RBAC_PrivEsc_Attempt",
+      "fired_at": "2026-06-27T09:12:00Z"
+    },
+    {
+      "type": "log",
+      "message": "Access denied: uid-8847 attempted POST /admin/users without admin_role",
+      "level": "WARN"
+    }
+  ]
+}

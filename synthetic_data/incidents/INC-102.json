@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-102",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "crm-connector",
+  "environment": "production",
+  "description": "CRM connector failing for EMEA region. API key rotation not propagated to EMEA deployment. Customer data sync 4 hours behind.",
+  "signals": []
+}

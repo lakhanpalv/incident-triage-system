@@ -1,0 +1,22 @@
+{
+  "incident_id": "INC-012",
+  "timestamp": "2026-06-27T18:00:00Z",
+  "source": "alerts",
+  "service": "cdn-service",
+  "environment": "production",
+  "description": "CDN cache miss rate at 85% (threshold 20%). Origin servers receiving full traffic load. Multiple edge nodes showing degraded performance. Latency 3x baseline.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "cache_miss_rate",
+      "value": 0.85,
+      "threshold": 0.2
+    },
+    {
+      "type": "metric",
+      "name": "origin_request_rate",
+      "value": 95000,
+      "threshold": 20000
+    }
+  ]
+}

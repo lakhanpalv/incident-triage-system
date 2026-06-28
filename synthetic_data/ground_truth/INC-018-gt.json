@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-018",
+  "expected_severity": "Sev2",
+  "expected_urgency": "Medium",
+  "expected_root_cause": "External endpoint timeouts causing webhook delivery retry backlog",
+  "expected_routing_team": "integrations-team",
+  "expected_category": "app"
+}

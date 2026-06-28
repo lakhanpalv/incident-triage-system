@@ -1,0 +1,26 @@
+{
+  "incident_id": "INC-047",
+  "timestamp": "2026-06-27T05:30:00Z",
+  "source": "pagerduty",
+  "service": "platform-shared",
+  "environment": "production",
+  "description": "Multiple services down: checkout, search, recommendations all returning 503. Root cause appears to be shared Redis cluster failure causing cascade. Individual services are healthy \u2014 only Redis connectivity broken.",
+  "signals": [
+    {
+      "type": "log",
+      "message": "RedisConnectionError across checkout-svc, search-svc, rec-svc",
+      "level": "ERROR"
+    },
+    {
+      "type": "alert",
+      "alert_name": "Redis_Cluster_Unavailable",
+      "fired_at": "2026-06-27T05:28:00Z"
+    },
+    {
+      "type": "metric",
+      "name": "redis_connected_clients",
+      "value": 0,
+      "threshold": 100
+    }
+  ]
+}

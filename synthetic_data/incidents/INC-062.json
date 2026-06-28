@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-062",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "firewall-east",
+  "environment": "production",
+  "description": "Firewall rule update accidentally blocked internal service mesh traffic. Services in east region cannot communicate. Manual rollback applied.",
+  "signals": []
+}

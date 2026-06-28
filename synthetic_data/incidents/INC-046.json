@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-046",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "manual",
+  "service": "payment-gateway",
+  "environment": "production",
+  "description": "Customer reported payment declined. Internal team cannot reproduce. No metrics or logs available \u2014 observability stack offline for this region. Requires investigation.",
+  "signals": []
+}

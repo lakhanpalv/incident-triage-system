@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-001",
+  "expected_severity": "Sev0",
+  "expected_urgency": "Critical",
+  "expected_root_cause": "Database connection pool exhausted blocking all payments",
+  "expected_routing_team": "platform-dba",
+  "expected_category": "infra"
+}

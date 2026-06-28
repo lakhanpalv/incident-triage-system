@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-098",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "localization-service",
+  "environment": "production",
+  "description": "German locale translation strings missing for 12 new UI strings added in last release. Users seeing English fallback. Minor UX impact.",
+  "signals": []
+}

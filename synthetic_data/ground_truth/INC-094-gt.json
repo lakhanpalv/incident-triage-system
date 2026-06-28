@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-094",
+  "expected_severity": "Sev1",
+  "expected_urgency": "High",
+  "expected_root_cause": "Outdated GeoIP database causing incorrect regional routing and currency mismatch",
+  "expected_routing_team": "network-ops",
+  "expected_category": "network"
+}

@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-044",
+  "expected_severity": "Sev3",
+  "expected_urgency": "Low",
+  "expected_root_cause": "Unexpected behaviour in beta experiment requiring investigation",
+  "expected_routing_team": "default-oncall",
+  "expected_category": "unknown"
+}

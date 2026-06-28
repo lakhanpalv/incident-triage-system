@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-099",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "marketing-pixel",
+  "environment": "production",
+  "description": "Marketing tracking pixel returning 400 errors for Safari with ITP enabled. Privacy policy change. Analytics impact only, no functional issue.",
+  "signals": []
+}

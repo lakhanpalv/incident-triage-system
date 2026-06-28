@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-075",
+  "expected_severity": "Sev3",
+  "expected_urgency": "Low",
+  "expected_root_cause": "Sitemap generation timeout for large sites causing minor SEO impact",
+  "expected_routing_team": "app-ops",
+  "expected_category": "app"
+}

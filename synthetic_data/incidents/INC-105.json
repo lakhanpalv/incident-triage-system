@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-105",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "key-rotation-svc",
+  "environment": "production",
+  "description": "Encryption key rotation job failed. Keys not rotated on schedule. Compliance window missed. Keys still valid, no breach, but audit finding expected.",
+  "signals": []
+}

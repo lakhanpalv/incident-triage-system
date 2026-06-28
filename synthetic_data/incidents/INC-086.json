@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-086",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "mfa-service",
+  "environment": "production",
+  "description": "MFA service sending duplicate OTP codes. Users receiving two codes and confused which to use. No security breach but user friction high.",
+  "signals": []
+}

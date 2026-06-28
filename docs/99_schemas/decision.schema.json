@@ -1,88 +1,85 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "decision.schema.json",
-  "title": "Decision",
-  "description": "Composite final output produced by the orchestrator. Aggregates all agent outputs. priority is computed here from severity x urgency — it is NOT an agent output.",
+  "title": "DecisionRecord",
+  "description": "Orchestrator-produced summary record for a completed triage pass. Summary only — full agent payloads are NOT embedded (design.md §3.1 entity size constraint). TRACE: FR-030, FR-033, FR-054, TC-082.",
   "type": "object",
   "required": [
     "incident_id",
-    "timestamp",
-    "severity",
-    "urgency",
     "priority",
     "triage_outcome",
     "hitl_required",
     "escalation_mode",
-    "confidence"
+    "classification_confidence",
+    "written_at",
+    "target_team",
+    "escalation_level"
   ],
   "additionalProperties": false,
   "properties": {
     "incident_id": {
-      "type": "string"
-    },
-    "timestamp": {
       "type": "string",
-      "format": "date-time"
-    },
-    "severity": {
-      "type": "string",
-      "enum": ["Sev0", "Sev1", "Sev2", "Sev3"],
-      "description": "Propagated from Classification Agent output."
-    },
-    "urgency": {
-      "type": "string",
-      "enum": ["Critical", "High", "Medium", "Low"],
-      "description": "Propagated from Classification Agent output."
+      "description": "Unique identifier for the incident. TRACE: FR-030."
     },
     "priority": {
       "type": "string",
       "enum": ["P1", "P2", "P3", "P4"],
-      "description": "Orchestrator-computed from severity x urgency matrix. P1=respond immediately, P2=respond within 30min, P3=respond within 4hr, P4=normal queue."
+      "description": "Orchestrator-computed priority from severity x urgency matrix. P1=respond immediately, P2=respond within 30min, P3=respond within 4hr, P4=normal queue. No ranges, no other values. TRACE: FR-030, TC-082."
     },
     "triage_outcome": {
       "type": "string",
-      "enum": ["action_required", "monitoring", "clarification_needed", "escalate"],
-      "description": "Overall disposition of the incident."
+      "enum": ["completed", "pending_human_review", "degraded_result", "validation_failure"],
+      "description": "Final disposition of the triage pass. TRACE: FR-033, FR-054."
     },
     "hitl_required": {
       "type": "boolean",
-      "description": "Whether human-in-the-loop approval is required before action is taken."
+      "description": "Whether human-in-the-loop approval is required before action is taken. TRACE: FR-030."
+    },
+    "override_applied": {
+      "type": "boolean",
+      "default": false,
+      "description": "True if a human HITL override was applied to this decision record. TRACE: FR-054."
     },
     "escalation_mode": {
       "type": "string",
       "enum": ["blocking", "non_blocking", "degraded", "autonomous"],
-      "description": "Orchestrator-computed from priority and HITL trigger rules (see data-guide.md Escalation Policy). NOT propagated from the Routing Agent."
+      "description": "Mirrors EscalationMode from routing schema. blocking halts pipeline, non_blocking continues, degraded uses safe defaults, autonomous proceeds without human. TRACE: FR-030."
     },
-    "confidence": {
+    "classification_confidence": {
       "type": "number",
       "minimum": 0.0,
       "maximum": 1.0,
-      "description": "Aggregate confidence across all agent outputs (minimum of classification, diagnosis, routing confidence)."
+      "description": "Confidence score from Classification Agent output. Required — classification always runs. TRACE: FR-030, TC-082."
     },
-    "reasoning_trace": {
-      "type": "array",
-      "items": { "type": "string" },
-      "description": "Summary reasoning steps collected from all agents in sequence."
+    "diagnosis_confidence": {
+      "type": ["number", "null"],
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Confidence score from Diagnosis Agent. Null on fallback paths where diagnosis did not complete. TRACE: FR-033."
     },
-    "recommended_action": {
+    "recommendation_confidence": {
+      "type": ["number", "null"],
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Confidence score from Recommendation Agent. Null on fallback paths. TRACE: FR-033."
+    },
+    "routing_confidence": {
       "type": ["string", "null"],
-      "description": "Quick-reference top recommended action from the Recommendation Agent."
+      "enum": ["high", "medium", "low", null],
+      "description": "Confidence level from Routing Agent (high/medium/low). Null on fallback paths. TRACE: FR-033."
     },
-    "fallback_actions": {
-      "type": "array",
-      "items": { "type": "string" },
-      "description": "Actions to take if primary recommendations fail."
+    "written_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 datetime when this decision record was written by the orchestrator. TRACE: FR-030."
     },
-    "audit_trail": {
-      "type": "object",
-      "description": "References to individual agent output records for full traceability.",
-      "properties": {
-        "classification_id": { "type": "string" },
-        "diagnosis_id":       { "type": "string" },
-        "recommendation_id":  { "type": "string" },
-        "routing_id":         { "type": "string" }
-      },
-      "additionalProperties": false
+    "target_team": {
+      "type": "string",
+      "description": "Team responsible for handling this incident, propagated from Routing Agent. TRACE: FR-030."
+    },
+    "escalation_level": {
+      "type": "string",
+      "description": "References EscalationLevel values from routing schema (SEV_ESCALATION, L2, L1). TRACE: FR-030."
     }
   }
 }

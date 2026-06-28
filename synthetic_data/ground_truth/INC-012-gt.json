@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-012",
+  "expected_severity": "Sev1",
+  "expected_urgency": "High",
+  "expected_root_cause": "CDN cache invalidation causing high miss rate and origin overload",
+  "expected_routing_team": "network-ops",
+  "expected_category": "network"
+}

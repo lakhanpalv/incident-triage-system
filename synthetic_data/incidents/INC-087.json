@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-087",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "audit-trail",
+  "environment": "production",
+  "description": "Audit trail logging gap. 45-minute window of missing logs due to log shipper crash. Compliance requirement broken. Incident log being reconstructed from secondary sources.",
+  "signals": []
+}

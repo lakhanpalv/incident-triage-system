@@ -1,0 +1,21 @@
+{
+  "incident_id": "INC-020",
+  "timestamp": "2026-06-27T17:20:00Z",
+  "source": "datadog",
+  "service": "config-service",
+  "environment": "production",
+  "description": "Feature flag configuration service elevated error rate 8%. Config fetches returning stale values for some services. Cache TTL misconfiguration introduced in recent deploy. Workaround: increase polling interval.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "error_rate",
+      "value": 0.08,
+      "threshold": 0.05
+    },
+    {
+      "type": "log",
+      "message": "StaleConfigException: TTL mismatch in cache layer",
+      "level": "WARN"
+    }
+  ]
+}

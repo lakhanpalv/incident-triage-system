@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-041",
+  "timestamp": "2026-06-27T08:00:00Z",
+  "source": "manual",
+  "service": "integration-bus",
+  "environment": "production",
+  "description": "Third-party vendor system not responding. Unable to determine if issue is on our side or vendor side. No logs available from vendor. Escalated to vendor support.",
+  "signals": []
+}

@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-034",
+  "expected_severity": "Sev2",
+  "expected_urgency": "Medium",
+  "expected_root_cause": "Privilege escalation attempt blocked by RBAC policy",
+  "expected_routing_team": "security-ops",
+  "expected_category": "security"
+}

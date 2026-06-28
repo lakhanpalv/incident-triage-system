@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-072",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "auth-dev",
+  "environment": "development",
+  "description": "Development auth service crashing on startup in dev environment. Missing env variable in local config. Developer environment only.",
+  "signals": []
+}

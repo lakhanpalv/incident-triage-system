@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-037",
+  "expected_severity": "Sev2",
+  "expected_urgency": "Medium",
+  "expected_root_cause": "DNS cache misconfiguration causing elevated internal service discovery latency",
+  "expected_routing_team": "network-ops",
+  "expected_category": "network"
+}

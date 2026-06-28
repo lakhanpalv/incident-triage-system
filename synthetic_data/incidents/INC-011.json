@@ -1,0 +1,21 @@
+{
+  "incident_id": "INC-011",
+  "timestamp": "2026-06-27T16:20:00Z",
+  "source": "datadog",
+  "service": "inventory-service",
+  "environment": "production",
+  "description": "Inventory stock levels not updating. Orders overselling out-of-stock items. Stock sync from warehouse system delayed 90 minutes. Integration API returning 429 rate limit errors.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "sync_delay_minutes",
+      "value": 90,
+      "threshold": 5
+    },
+    {
+      "type": "log",
+      "message": "HTTP 429 Too Many Requests from warehouse-api",
+      "level": "ERROR"
+    }
+  ]
+}

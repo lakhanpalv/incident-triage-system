@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-103",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "alerting-pipeline",
+  "environment": "production",
+  "description": "Alerting pipeline introducing 8-minute delay for P1 alerts due to queue backup. High-severity alerts delayed. Queue consumer scaling needed.",
+  "signals": []
+}

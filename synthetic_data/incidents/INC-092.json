@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-092",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "identity-provider",
+  "environment": "production",
+  "description": "Identity provider completely down. No users can authenticate. All services relying on SSO blocked. Critical production incident.",
+  "signals": []
+}

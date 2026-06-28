@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-057",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "cart-service",
+  "environment": "production",
+  "description": "Shopping cart item count showing incorrect values for 5% of users after recent A/B test deployment.",
+  "signals": []
+}

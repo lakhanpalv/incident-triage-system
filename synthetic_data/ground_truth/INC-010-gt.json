@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-010",
+  "expected_severity": "Sev1",
+  "expected_urgency": "High",
+  "expected_root_cause": "Elasticsearch indexing pipeline stalled causing stale search results",
+  "expected_routing_team": "search-platform",
+  "expected_category": "data"
+}

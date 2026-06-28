@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-039",
+  "expected_severity": "Sev1",
+  "expected_urgency": "High",
+  "expected_root_cause": "Database backup timeout at 85% completion putting RPO at risk",
+  "expected_routing_team": "platform-dba",
+  "expected_category": "data"
+}

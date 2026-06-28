@@ -1,0 +1,21 @@
+{
+  "incident_id": "INC-035",
+  "timestamp": "2026-06-27T07:00:00Z",
+  "source": "monitoring",
+  "service": "vpc-interconnect",
+  "environment": "production",
+  "description": "Intermittent packet loss between AZ-east-1a and AZ-east-1b. 2% packet loss (threshold 0.1%). Cross-AZ traffic degraded. Within-AZ traffic normal. Network team investigating.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "packet_loss_rate",
+      "value": 0.02,
+      "threshold": 0.001
+    },
+    {
+      "type": "alert",
+      "alert_name": "CrossAZ_PacketLoss",
+      "fired_at": "2026-06-27T06:58:00Z"
+    }
+  ]
+}

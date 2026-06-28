@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-005",
+  "expected_severity": "Sev0",
+  "expected_urgency": "Critical",
+  "expected_root_cause": "Redis OOM-kill causing complete order processing failure",
+  "expected_routing_team": "app-ops",
+  "expected_category": "infra"
+}

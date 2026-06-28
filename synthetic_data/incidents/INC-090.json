@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-090",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "load-test-runner",
+  "environment": "loadtest",
+  "description": "Load test runner OOM during stress test at 100k concurrent users. Load test infra sizing issue.",
+  "signals": []
+}

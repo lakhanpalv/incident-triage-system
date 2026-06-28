@@ -1,0 +1,21 @@
+{
+  "incident_id": "INC-002",
+  "timestamp": "2026-06-27T03:30:00Z",
+  "source": "datadog",
+  "service": "auth-service",
+  "environment": "production",
+  "description": "Auth service completely down. OAuth token validation failing for all users. Zero successful logins in last 5 minutes. All dependent services blocked.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "success_rate",
+      "value": 0.0,
+      "threshold": 0.95
+    },
+    {
+      "type": "alert",
+      "alert_name": "AuthService_Down",
+      "fired_at": "2026-06-27T03:28:00Z"
+    }
+  ]
+}

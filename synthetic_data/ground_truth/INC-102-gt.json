@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-102",
+  "expected_severity": "Sev2",
+  "expected_urgency": "Medium",
+  "expected_root_cause": "API key rotation not propagated to EMEA causing CRM sync lag",
+  "expected_routing_team": "integrations-team",
+  "expected_category": "app"
+}

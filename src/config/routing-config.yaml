@@ -1,0 +1,49 @@
+# TRACE: FR-024, FR-027, FR-028, ADR-006, PDR-004, TASK-003
+# Routing configuration — service-to-team mapping for the Routing Agent.
+# Parseable as RoutingConfig Pydantic model (src/schemas/routing_config.py).
+# Governed by PDR-004: all changes require approval from platform-ops team lead.
+# See ADR-006: this file is version-controlled and bundled with deployment — no
+# runtime database queries for routing decisions.
+
+metadata:
+  version: "1.0"
+  last_updated: "2026-06-24"
+
+default_team: "default-oncall"
+security_override_team: "security-ops"
+
+# Service-to-team mappings.
+# Security services are listed here for completeness; the security_override_team
+# key takes unconditional precedence when ClassificationResult.category == "security"
+# regardless of which team appears in this mapping (FR-028, design.md §2.1 ROUTE).
+service_mappings:
+  # Application / payments domain
+  payments-api: "app-ops"
+  payment-gateway: "app-ops"
+  checkout-service: "app-ops"
+  order-service: "app-ops"
+
+  # Database domain
+  database-service: "database-ops"
+  postgres-primary: "database-ops"
+  redis-cache: "database-ops"
+
+  # Security domain (runtime override forces security-ops regardless)
+  auth-service: "security-ops"
+  identity-provider: "security-ops"
+
+  # Network domain
+  network-gw: "network-ops"
+  load-balancer: "network-ops"
+  cdn-edge: "network-ops"
+
+  # Data / analytics domain
+  data-pipeline: "data-ops"
+  reporting-service: "data-ops"
+  analytics-engine: "data-ops"
+
+  # Platform / infrastructure domain
+  api-gateway: "platform-ops"
+  monitoring-service: "platform-ops"
+  config-service: "platform-ops"
+  deployment-service: "platform-ops"

@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-077",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "time-sync-service",
+  "environment": "production",
+  "description": "NTP synchronisation failure on 3 Kafka brokers. Clock drift at 800ms. Message ordering inconsistency possible. Chrony service restart needed.",
+  "signals": []
+}

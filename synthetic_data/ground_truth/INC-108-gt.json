@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-108",
+  "expected_severity": "Sev1",
+  "expected_urgency": "High",
+  "expected_root_cause": "Real-time DC sync failure compromising DR readiness with potential 15-minute data loss",
+  "expected_routing_team": "platform-dba",
+  "expected_category": "data"
+}

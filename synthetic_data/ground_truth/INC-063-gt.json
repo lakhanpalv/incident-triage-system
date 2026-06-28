@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-063",
+  "expected_severity": "Sev2",
+  "expected_urgency": "Medium",
+  "expected_root_cause": "VPN certificate renegotiation overhead causing remote worker latency",
+  "expected_routing_team": "network-ops",
+  "expected_category": "network"
+}

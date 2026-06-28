@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-025",
+  "expected_severity": "Sev3",
+  "expected_urgency": "Low",
+  "expected_root_cause": "CSS compatibility issue in email templates for Outlook 2016",
+  "expected_routing_team": "frontend-team",
+  "expected_category": "app"
+}

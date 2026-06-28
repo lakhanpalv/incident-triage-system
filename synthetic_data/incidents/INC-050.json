@@ -1,0 +1,21 @@
+{
+  "incident_id": "INC-050",
+  "timestamp": "2026-06-27T10:00:00Z",
+  "source": "monitoring",
+  "service": "payments-api",
+  "environment": "staging",
+  "description": "Payment API in staging returning 500 errors at 80% rate. Database connection refused. Blocking pre-release testing for next deployment.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "error_rate",
+      "value": 0.8,
+      "threshold": 0.05
+    },
+    {
+      "type": "log",
+      "message": "ConnectionRefused: staging-db-01:5432",
+      "level": "ERROR"
+    }
+  ]
+}

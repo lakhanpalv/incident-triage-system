@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-053",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "k8s-cluster",
+  "environment": "production",
+  "description": "Kubernetes node pool scaling failed. 4 pods stuck in Pending due to insufficient CPU. Horizontal pod autoscaler not working.",
+  "signals": []
+}

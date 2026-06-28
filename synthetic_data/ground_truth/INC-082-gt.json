@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-082",
+  "expected_severity": "Sev2",
+  "expected_urgency": "Medium",
+  "expected_root_cause": "Kafka producer misconfiguration causing 5% clickstream event drop",
+  "expected_routing_team": "data-platform",
+  "expected_category": "data"
+}

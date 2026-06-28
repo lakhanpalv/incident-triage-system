@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-094",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "geo-ip-service",
+  "environment": "production",
+  "description": "GeoIP database out of date by 6 months. Routing users to incorrect regional endpoints. Revenue impact due to currency mismatch.",
+  "signals": []
+}

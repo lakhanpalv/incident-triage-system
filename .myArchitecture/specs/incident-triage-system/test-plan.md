@@ -2721,6 +2721,63 @@ grep -r "RoutingAgent" src/agents/classification.py src/agents/diagnosis.py src/
 
 ---
 
+### TC-197-D: WCAG 1.1.1 — Text Alternatives for Severity and Status Icons
+
+**Type:** Accessibility (Component)
+**Traces To:** NFR-015, WCAG 2.1 SC 1.1.1
+**Priority:** HIGH
+**Module:** `frontend/`
+
+**Arrange:** Render HITL dashboard with a Sev0/P1 incident in PENDING_APPROVAL state. Dashboard displays severity icons, status badges, and confidence gauge visualisations.
+
+**Act:** Inspect all non-text visual elements (icons, colour-coded badges, progress bars) using axe-core and screen reader assertion.
+
+**Assert:**
+- All severity icons have a non-empty `alt` attribute or `aria-label` (e.g. `aria-label="Severity: Sev0 — Critical"`)
+- Status badges (e.g. `PENDING_APPROVAL`) have programmatic text, not icon-only
+- Confidence gauge has a `role="meter"` with `aria-valuenow`, `aria-valuemin`, `aria-valuemax`, and `aria-label`
+- No decorative-only images lack `alt=""`
+
+---
+
+### TC-198-D: WCAG 1.3.1 — Info and Relationships Conveyed Programmatically
+
+**Type:** Accessibility (Component)
+**Traces To:** NFR-015, WCAG 2.1 SC 1.3.1
+**Priority:** HIGH
+**Module:** `frontend/`
+
+**Arrange:** Render HITL dashboard with classification, diagnosis, recommendation, and routing sections populated.
+
+**Act:** Inspect DOM structure using axe-core and accessibility tree assertions (Playwright `getByRole`).
+
+**Assert:**
+- Each section (Classification, Diagnosis, Recommendation, Routing) uses `<section>` or `role="region"` with an `aria-labelledby` pointing to its heading
+- Data tables (routing config, agent outputs) use `<table>` with `<th scope="col">` headers
+- Error/warning messages have `role="alert"` or are associated with their fields via `aria-describedby`
+- Visual indentation/grouping is mirrored in ARIA landmark or group structure
+
+---
+
+### TC-199-D: WCAG 4.1.2 — Name, Role, Value for Interactive Controls
+
+**Type:** Accessibility (Component)
+**Traces To:** NFR-015, WCAG 2.1 SC 4.1.2
+**Priority:** HIGH
+**Module:** `frontend/`
+
+**Arrange:** Render the HITL approval dialog with Approve, Override, and Escalate controls. Override form includes severity, urgency, category, target_team dropdowns.
+
+**Act:** Inspect all interactive controls (buttons, dropdowns, checkboxes, text inputs) using axe-core and Playwright `getByRole` assertions.
+
+**Assert:**
+- All buttons have an accessible name via visible label or `aria-label` (e.g. `Approve`, `Override — severity`)
+- All `<select>` dropdowns have an associated `<label>` via `for`/`id` pairing or `aria-labelledby`
+- Disabled state conveyed via `aria-disabled="true"` or native `disabled` attribute (not CSS alone)
+- When override dropdown value changes, the updated selection is announced to screen readers (via `aria-live` or focus management)
+
+---
+
 ## Section 21: Performance Tests
 
 ### TC-220: End-to-End Latency — p95 < 2000ms Over 100+ Incidents

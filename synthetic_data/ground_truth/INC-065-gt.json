@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-065",
+  "expected_severity": "Sev2",
+  "expected_urgency": "Medium",
+  "expected_root_cause": "Stale statistics causing 7x data warehouse refresh time SLA breach",
+  "expected_routing_team": "data-platform",
+  "expected_category": "data"
+}

@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-076",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "nfs-server",
+  "environment": "production",
+  "description": "NFS mount disconnecting intermittently on 5 application servers. Files locked causing application crashes. NFS server health check passing but connectivity unstable.",
+  "signals": []
+}

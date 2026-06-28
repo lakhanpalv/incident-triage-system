@@ -1,0 +1,21 @@
+{
+  "incident_id": "INC-005",
+  "timestamp": "2026-06-27T14:20:00Z",
+  "source": "pagerduty",
+  "service": "order-service",
+  "environment": "production",
+  "description": "Order processing halted. All order creation requests returning 500. Revenue impact estimated at $50K/minute. Root cause: shared Redis cluster OOM-killed, cache unavailable.",
+  "signals": [
+    {
+      "type": "log",
+      "message": "RedisConnectionError: Connection refused to redis-cluster-01",
+      "level": "ERROR"
+    },
+    {
+      "type": "metric",
+      "name": "order_creation_success_rate",
+      "value": 0.0,
+      "threshold": 0.99
+    }
+  ]
+}

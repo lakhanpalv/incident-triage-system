@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-066",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "stream-processor",
+  "environment": "production",
+  "description": "Kafka Streams stateful processor state store corrupted. Reprocessing 6 hours of events from beginning. Downstream aggregates temporarily inconsistent.",
+  "signals": []
+}

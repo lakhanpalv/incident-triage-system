@@ -1,0 +1,22 @@
+{
+  "incident_id": "INC-024",
+  "timestamp": "2026-06-27T14:30:00Z",
+  "source": "alerts",
+  "service": "document-export-service",
+  "environment": "production",
+  "description": "PDF export queue backed up by 150 jobs (threshold 100). Processing normally but slower than usual. Average completion time 45s vs 20s expected. No failures.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "queue_depth",
+      "value": 150,
+      "threshold": 100
+    },
+    {
+      "type": "metric",
+      "name": "avg_processing_time_sec",
+      "value": 45,
+      "threshold": 20
+    }
+  ]
+}

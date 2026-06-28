@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-076",
+  "expected_severity": "Sev1",
+  "expected_urgency": "High",
+  "expected_root_cause": "Intermittent NFS mount disconnection causing application crashes",
+  "expected_routing_team": "infra-ops",
+  "expected_category": "infra"
+}

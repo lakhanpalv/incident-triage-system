@@ -1,0 +1,21 @@
+{
+  "incident_id": "INC-010",
+  "timestamp": "2026-06-27T07:45:00Z",
+  "source": "monitoring",
+  "service": "search-service",
+  "environment": "production",
+  "description": "Search index returning stale results. Last index refresh 6 hours ago (threshold 30 minutes). Elasticsearch cluster green but indexing pipeline stalled. Shard allocation warnings.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "index_freshness_minutes",
+      "value": 360,
+      "threshold": 30
+    },
+    {
+      "type": "alert",
+      "alert_name": "SearchIndex_Stale",
+      "fired_at": "2026-06-27T07:40:00Z"
+    }
+  ]
+}

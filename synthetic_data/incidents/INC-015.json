@@ -1,0 +1,16 @@
+{
+  "incident_id": "INC-015",
+  "timestamp": "2026-06-27T11:00:00Z",
+  "source": "alerts",
+  "service": "analytics-service",
+  "environment": "production",
+  "description": "Analytics pipeline experiencing minor data drift. 3% discrepancy in event counts between raw and processed layers. Likely deduplication issue. Not affecting dashboards yet.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "data_drift_percent",
+      "value": 3.0,
+      "threshold": 1.0
+    }
+  ]
+}

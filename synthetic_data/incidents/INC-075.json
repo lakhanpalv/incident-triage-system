@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-075",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "sitemap-generator",
+  "environment": "production",
+  "description": "Sitemap XML generation job timing out for sites with >500K URLs. Job retried automatically. SEO impact minor.",
+  "signals": []
+}

@@ -1,0 +1,16 @@
+{
+  "incident_id": "INC-016",
+  "timestamp": "2026-06-27T14:00:00Z",
+  "source": "datadog",
+  "service": "file-storage-service",
+  "environment": "production",
+  "description": "Disk utilisation at 78% on primary storage nodes. Growth rate suggests capacity breach in 48 hours. No current user impact. Warning threshold crossed.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "disk_utilisation_percent",
+      "value": 78,
+      "threshold": 75
+    }
+  ]
+}

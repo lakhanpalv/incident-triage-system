@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-084",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "edge-router",
+  "environment": "production",
+  "description": "Edge router BGP session flapping every 3 minutes. Traffic rerouting on each flap causing brief packet loss spikes. Uplink instability.",
+  "signals": []
+}

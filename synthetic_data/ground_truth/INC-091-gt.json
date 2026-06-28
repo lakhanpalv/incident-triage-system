@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-091",
+  "expected_severity": "Sev0",
+  "expected_urgency": "Critical",
+  "expected_root_cause": "Bank connection pool exhausted causing complete payment gateway outage",
+  "expected_routing_team": "billing-team",
+  "expected_category": "app"
+}

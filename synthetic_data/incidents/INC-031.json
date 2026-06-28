@@ -1,0 +1,21 @@
+{
+  "incident_id": "INC-031",
+  "timestamp": "2026-06-27T14:00:00Z",
+  "source": "alerts",
+  "service": "auth-service",
+  "environment": "production",
+  "description": "Suspicious OAuth token issuance spike. 300% increase in token generation rate in last 15 minutes. No corresponding increase in login activity. Possible token replay attack. SIEM alert triggered.",
+  "signals": [
+    {
+      "type": "metric",
+      "name": "token_issuance_rate",
+      "value": 4500,
+      "threshold": 1500
+    },
+    {
+      "type": "alert",
+      "alert_name": "SIEM_Token_Anomaly",
+      "fired_at": "2026-06-27T13:58:00Z"
+    }
+  ]
+}

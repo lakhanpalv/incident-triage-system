@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-030",
+  "expected_severity": "Sev1",
+  "expected_urgency": "High",
+  "expected_root_cause": "Brute force credential attack on admin endpoints partially bypassing WAF",
+  "expected_routing_team": "security-ops",
+  "expected_category": "security"
+}

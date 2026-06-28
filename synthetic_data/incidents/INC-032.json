@@ -1,0 +1,20 @@
+{
+  "incident_id": "INC-032",
+  "timestamp": "2026-06-27T22:30:00Z",
+  "source": "pagerduty",
+  "service": "data-export-service",
+  "environment": "production",
+  "description": "Unexpected large data export job initiated by service account svc-reporting-prod. 45GB export to external S3 bucket not in approved list. No service outage. Security team notified.",
+  "signals": [
+    {
+      "type": "alert",
+      "alert_name": "DLP_Violation_Large_Export",
+      "fired_at": "2026-06-27T22:28:00Z"
+    },
+    {
+      "type": "log",
+      "message": "DataExport: destination s3://external-bucket-47 not in allowlist",
+      "level": "WARN"
+    }
+  ]
+}

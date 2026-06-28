@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-073",
+  "timestamp": "2026-06-27T12:00:00Z",
+  "source": "alerts",
+  "service": "trading-platform",
+  "environment": "production",
+  "description": "Trading platform completely unavailable. All trade executions failing. Market hours impact. Entire order book service unresponsive.",
+  "signals": []
+}

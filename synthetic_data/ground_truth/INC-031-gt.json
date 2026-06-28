@@ -1,0 +1,8 @@
+{
+  "incident_id": "INC-031",
+  "expected_severity": "Sev1",
+  "expected_urgency": "High",
+  "expected_root_cause": "OAuth token anomaly spike indicating possible replay attack",
+  "expected_routing_team": "security-ops",
+  "expected_category": "security"
+}
