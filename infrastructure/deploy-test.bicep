@@ -69,6 +69,9 @@ param appRegistrationClientId string = ''
 @description('Tenant ID')
 param tenantId string = tenant().tenantId
 
+// Storage account name must be globally unique — append 8 chars of RG-scoped hash.
+var storageAccountName = '${take(replace(prefix, '-', ''), 8)}${take(uniqueString(resourceGroup().id), 8)}'
+
 // ─────────────────────────────────────────────────────────────
 // User-Assigned Managed Identity
 // All Azure services authenticate via this identity (NFR-007).
@@ -84,8 +87,9 @@ resource managedIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-
 // Separate from the AI Foundry storage account.
 // TRACE: CDR-001, ADR-002
 // ─────────────────────────────────────────────────────────────
+
 resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
-  name: '${replace(prefix, '-', '')}stor'
+  name: storageAccountName
   location: location
   sku: { name: 'Standard_LRS' }
   kind: 'StorageV2'
@@ -222,7 +226,7 @@ resource eventHubSenderRole 'Microsoft.Authorization/roleAssignments@2022-04-01'
   properties: {
     roleDefinitionId: subscriptionResourceId(
       'Microsoft.Authorization/roleDefinitions',
-      '2b629674-e913-4545-959b-5ea2a4a1e2c0' // Azure Event Hubs Data Sender
+      '2b629674-e913-4c01-ae53-ef4638d8f975' // Azure Event Hubs Data Sender
     )
     principalId: managedIdentity.properties.principalId
     principalType: 'ServicePrincipal'
@@ -274,18 +278,9 @@ resource functionApp 'Microsoft.Web/sites@2023-01-01' = {
         supportCredentials: true
       }
       appSettings: [
-        {
-          name: 'AzureWebJobsStorage__accountName'
-          value: storageAccount.name
-        }
-        {
-          name: 'AzureWebJobsStorage__credential'
-          value: 'managedidentity'
-        }
-        {
-          name: 'AzureWebJobsStorage__clientId'
-          value: managedIdentity.properties.clientId
-        }
+        // Consumption Y1 on Linux requires a plain connection string for AzureWebJobsStorage.
+        // Managed identity split syntax (__accountName/__credential) only works on Premium/Dedicated.
+        { name: 'AzureWebJobsStorage', value: 'DefaultEndpointsProtocol=https;AccountName=${storageAccount.name};EndpointSuffix=${environment().suffixes.storage};AccountKey=${storageAccount.listKeys().keys[0].value}' }
         { name: 'FUNCTIONS_EXTENSION_VERSION', value: '~4' }
         { name: 'FUNCTIONS_WORKER_RUNTIME', value: 'python' }
         { name: 'APPLICATIONINSIGHTS_CONNECTION_STRING', value: appInsightsConnectionString }
