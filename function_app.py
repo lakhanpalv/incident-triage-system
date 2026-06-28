@@ -141,8 +141,8 @@ class _NopHITLContext:
 # ---------------------------------------------------------------------------
 
 def _get_repository() -> Any:
-    from src.repository.table_storage import AzureTableRepository
-    return AzureTableRepository()
+    from src.repository.table_storage import TableStorageRepository
+    return TableStorageRepository()
 
 
 def _get_llm_client() -> Any:
@@ -173,16 +173,29 @@ def health(req: func.HttpRequest) -> func.HttpResponse:
 
 @app.route(route="ingest", methods=["POST"])
 def ingest(req: func.HttpRequest) -> func.HttpResponse:
-    from src.orchestrator.ingest import handle_ingest
-    from src.orchestrator.runtime import runtime_handle_incident
+    try:
+        from src.orchestrator.ingest import handle_ingest
+        from src.orchestrator.runtime import runtime_handle_incident
+    except Exception as exc:
+        return _json_response({"error": "import_failed", "detail": str(exc)}, 500)
 
     try:
         payload = req.get_json()
     except ValueError:
         return _json_response({"error": "invalid_json"}, 400)
 
-    repository = _get_repository()
-    status_code, ingest_resp = handle_ingest(payload, repository)
+    try:
+        repository = _get_repository()
+    except Exception as exc:
+        logger.exception("Repository init failed")
+        return _json_response({"error": "repository_init_failed", "detail": str(exc)}, 500)
+
+    try:
+        status_code, ingest_resp = handle_ingest(payload, repository)
+    except Exception as exc:
+        logger.exception("handle_ingest failed")
+        return _json_response({"error": "ingest_failed", "detail": str(exc)}, 500)
+
     if status_code != 200:
         return _json_response(ingest_resp, status_code)
 
@@ -218,12 +231,15 @@ def ingest(req: func.HttpRequest) -> func.HttpResponse:
 
 @app.route(route="incidents/{incident_id}/status", methods=["GET"])
 def incident_status(req: func.HttpRequest) -> func.HttpResponse:
-    from src.api.hitl import get_incident_status
-
-    incident_id = req.route_params.get("incident_id", "")
-    repository = _get_repository()
-    status_code, body = get_incident_status(incident_id, repository)
-    return _json_response(body, status_code)
+    try:
+        from src.api.hitl import get_incident_status
+        incident_id = req.route_params.get("incident_id", "")
+        repository = _get_repository()
+        status_code, body = get_incident_status(incident_id, repository)
+        return _json_response(body, status_code)
+    except Exception as exc:
+        logger.exception("incident_status failed for %s", req.route_params.get("incident_id", ""))
+        return _json_response({"error": "status_failed", "detail": str(exc)}, 500)
 
 
 # ---------------------------------------------------------------------------

@@ -195,14 +195,20 @@ class AzureOpenAIClient:
         from openai import AzureOpenAI  # noqa: PLC0415
 
         if api_key:
-            # API key path — Azure AI Foundry project endpoints and local dev.
-            # Foundry project endpoint format:
-            #   https://<hub>.services.ai.azure.com/api/projects/<project>/openai/v1/
-            self._client = AzureOpenAI(
-                api_key=api_key,
-                azure_endpoint=endpoint,
-                api_version="2024-12-01-preview",
-            )
+            # API key path — detect endpoint type.
+            # Foundry project endpoints contain /v1 and do not accept api-version.
+            # Traditional Azure OpenAI endpoints use AzureOpenAI with api-version.
+            from openai import OpenAI  # noqa: PLC0415
+            if "/v1" in endpoint:
+                # Azure AI Foundry project endpoint:
+                #   https://<hub>.services.ai.azure.com/api/projects/<project>/openai/v1/
+                self._client = OpenAI(api_key=api_key, base_url=endpoint)
+            else:
+                self._client = AzureOpenAI(
+                    api_key=api_key,
+                    azure_endpoint=endpoint,
+                    api_version="2024-12-01-preview",
+                )
         else:
             # Managed Identity path — production Azure Functions deployment.
             from azure.identity import DefaultAzureCredential, get_bearer_token_provider  # noqa: PLC0415

@@ -292,6 +292,12 @@ resource functionApp 'Microsoft.Web/sites@2023-01-01' = {
         { name: 'HITL_TIMEOUT_SECURITY_MINUTES', value: string(hitlTimeoutSecurityMinutes) }
         { name: 'DASHBOARD_BASE_URL', value: dashboardBaseUrl }
         { name: 'AZURE_CLIENT_ID', value: managedIdentity.properties.clientId }
+        // Oryx build: let Azure install Python packages on Linux at deploy time.
+        // Do NOT set WEBSITE_RUN_FROM_PACKAGE here — use az webapp deploy instead.
+        { name: 'SCM_DO_BUILD_DURING_DEPLOYMENT', value: 'true' }
+        { name: 'ENABLE_ORYX_BUILD', value: 'true' }
+        // Oryx extracts zip contents to wwwroot but does not add it to sys.path automatically.
+        { name: 'PYTHONPATH', value: '/home/site/wwwroot' }
       ]
     }
   }

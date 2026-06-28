@@ -54,7 +54,12 @@ class TableStorageRepository:
     def write_incident(self, record: IncidentRecord) -> None:
         """Upsert IncidentRecord to the incidents table. TRACE: TC-201, CDR-001."""
         client = self._service.get_table_client(_INCIDENTS_TABLE)
-        entity: dict[str, Any] = record.model_dump(mode="json")
+        raw = record.model_dump(mode="json")
+        # Table Storage only accepts scalar types; serialize lists/dicts to JSON strings.
+        entity: dict[str, Any] = {
+            k: json.dumps(v) if isinstance(v, (list, dict)) else v
+            for k, v in raw.items()
+        }
         entity["PartitionKey"] = record.incident_id
         entity["RowKey"] = "record"
         client.upsert_entity(entity=entity, mode=UpdateMode.REPLACE)
@@ -66,9 +71,23 @@ class TableStorageRepository:
         Raises:
             KeyError: If no record exists for *incident_id*.
         """
+        from azure.core.exceptions import ResourceNotFoundError  # noqa: PLC0415
         client = self._service.get_table_client(_INCIDENTS_TABLE)
-        entity = client.get_entity(partition_key=incident_id, row_key="record")
-        payload = {k: v for k, v in entity.items() if k not in _TABLE_METADATA_KEYS}
+        try:
+            entity = client.get_entity(partition_key=incident_id, row_key="record")
+        except ResourceNotFoundError:
+            raise KeyError(incident_id)
+        payload = {}
+        for k, v in entity.items():
+            if k in _TABLE_METADATA_KEYS:
+                continue
+            # Deserialize JSON strings back to lists/dicts for array fields.
+            if isinstance(v, str) and v.startswith(("[", "{")):
+                try:
+                    v = json.loads(v)
+                except ValueError:
+                    pass
+            payload[k] = v
         return IncidentRecord(**payload)
 
     # TRACE: TC-240, TC-241, CDR-001 — idempotent upsert on (incident_id, agent_name).
@@ -104,8 +123,12 @@ class TableStorageRepository:
         Raises:
             KeyError: If no output exists for the given (incident_id, agent_name) pair.
         """
+        from azure.core.exceptions import ResourceNotFoundError  # noqa: PLC0415
         client = self._service.get_table_client(_AGENT_OUTPUTS_TABLE)
-        entity = client.get_entity(partition_key=incident_id, row_key=agent_name)
+        try:
+            entity = client.get_entity(partition_key=incident_id, row_key=agent_name)
+        except ResourceNotFoundError:
+            raise KeyError((incident_id, agent_name))
         return {k: v for k, v in entity.items() if k not in _TABLE_METADATA_KEYS}
 
     # TRACE: TC-201, CDR-001 — idempotent upsert on (incident_id, "final").
