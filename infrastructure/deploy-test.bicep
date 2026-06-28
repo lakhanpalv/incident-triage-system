@@ -35,6 +35,7 @@ targetScope = 'resourceGroup'
 // ─────────────────────────────────────────────────────────────
 
 @description('Short prefix used to name all resources (e.g. "itstest")')
+@minLength(4)
 @maxLength(10)
 param prefix string = 'itstest'
 
@@ -43,9 +44,6 @@ param location string = resourceGroup().location
 
 @description('Application Insights connection string from existing azure-open-ai RG')
 param appInsightsConnectionString string
-
-@description('Name of existing Key Vault in azure-open-ai RG (for secret references)')
-param existingKeyVaultName string
 
 @description('Azure OpenAI endpoint from .env AZURE_OPENAI_ENDPOINT')
 param azureOpenAIEndpoint string
@@ -288,17 +286,17 @@ resource functionApp 'Microsoft.Web/sites@2023-01-01' = {
           name: 'AzureWebJobsStorage__clientId'
           value: managedIdentity.properties.clientId
         }
-        { name: 'FUNCTIONS_EXTENSION_VERSION'; value: '~4' }
-        { name: 'FUNCTIONS_WORKER_RUNTIME'; value: 'python' }
-        { name: 'APPLICATIONINSIGHTS_CONNECTION_STRING'; value: appInsightsConnectionString }
-        { name: 'AZURE_OPENAI_ENDPOINT'; value: azureOpenAIEndpoint }
-        { name: 'AZURE_OPENAI_DEPLOYMENT_NAME'; value: azureOpenAIDeploymentName }
-        { name: 'AZURE_STORAGE_ACCOUNT_NAME'; value: storageAccount.name }
-        { name: 'HITL_TIMEOUT_SEV0_MINUTES'; value: string(hitlTimeoutSev0Minutes) }
-        { name: 'HITL_TIMEOUT_SEV1_MINUTES'; value: string(hitlTimeoutSev1Minutes) }
-        { name: 'HITL_TIMEOUT_SECURITY_MINUTES'; value: string(hitlTimeoutSecurityMinutes) }
-        { name: 'DASHBOARD_BASE_URL'; value: dashboardBaseUrl }
-        { name: 'AZURE_CLIENT_ID'; value: managedIdentity.properties.clientId }
+        { name: 'FUNCTIONS_EXTENSION_VERSION', value: '~4' }
+        { name: 'FUNCTIONS_WORKER_RUNTIME', value: 'python' }
+        { name: 'APPLICATIONINSIGHTS_CONNECTION_STRING', value: appInsightsConnectionString }
+        { name: 'AZURE_OPENAI_ENDPOINT', value: azureOpenAIEndpoint }
+        { name: 'AZURE_OPENAI_DEPLOYMENT_NAME', value: azureOpenAIDeploymentName }
+        { name: 'AZURE_STORAGE_ACCOUNT_NAME', value: storageAccount.name }
+        { name: 'HITL_TIMEOUT_SEV0_MINUTES', value: string(hitlTimeoutSev0Minutes) }
+        { name: 'HITL_TIMEOUT_SEV1_MINUTES', value: string(hitlTimeoutSev1Minutes) }
+        { name: 'HITL_TIMEOUT_SECURITY_MINUTES', value: string(hitlTimeoutSecurityMinutes) }
+        { name: 'DASHBOARD_BASE_URL', value: dashboardBaseUrl }
+        { name: 'AZURE_CLIENT_ID', value: managedIdentity.properties.clientId }
       ]
     }
   }
@@ -350,9 +348,9 @@ resource webApp 'Microsoft.Web/sites@2023-01-01' = {
     httpsOnly: true
     siteConfig: {
       appSettings: [
-        { name: 'REACT_APP_API_BASE_URL'; value: 'https://${functionApp.properties.defaultHostName}' }
-        { name: 'REACT_APP_TENANT_ID'; value: tenantId }
-        { name: 'REACT_APP_CLIENT_ID'; value: appRegistrationClientId }
+        { name: 'REACT_APP_API_BASE_URL', value: 'https://${functionApp.properties.defaultHostName}' }
+        { name: 'REACT_APP_TENANT_ID', value: tenantId }
+        { name: 'REACT_APP_CLIENT_ID', value: appRegistrationClientId }
       ]
     }
   }

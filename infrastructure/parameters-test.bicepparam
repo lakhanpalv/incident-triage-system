@@ -16,11 +16,8 @@ param location = 'eastus'
 // ── Existing resources from azure-open-ai RG ──────────────────────────────
 // Fill in appInsightsConnectionString before deploying (do not commit real values):
 //   az monitor app-insights component show -g azure-open-ai --app appi-azureaivsampleai867767949157 --query connectionString -o tsv
-param appInsightsConnectionString = '<FILL_IN: az monitor app-insights component show -g azure-open-ai --app appi-azureaivsampleai867767949157 --query connectionString -o tsv>'
+param appInsightsConnectionString = 'InstrumentationKey=9e026095-121b-41d4-9709-0626bb11d1e4;IngestionEndpoint=https://eastus-8.in.applicationinsights.azure.com/;LiveEndpoint=https://eastus.livediagnostics.monitor.azure.com/;ApplicationId=7a4332b3-bb2b-441a-968a-067e6cbc761b'
 
-// Fill in Key Vault name from azure-open-ai RG:
-//   az keyvault list -g azure-open-ai --query "[0].name" -o tsv
-param existingKeyVaultName = '<FILL_IN: kv name from azure-open-ai RG>'
 
 // ── Azure AI Foundry (from .env) ──────────────────────────────────────────
 // NOTE: AZURE_OPENAI_API_KEY is NOT set here — it goes into Function App
